@@ -5,6 +5,7 @@ import com.lefredy.lestounes.schemas.Playlists;
 import com.lefredy.lestounes.service.PlaylistsService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class PlaylistsController {
     private PlaylistsService playlistsService;
 
     @GetMapping("")
-    public ResponseEntity<List<Playlists>> getPlaylist(@Valid @ModelAttribute PlaylistsDto playlistsDto) {
+    public ResponseEntity<List<Playlists>> getPlaylist() {
         return ResponseEntity.ok(playlistsService.getPlaylist());
     }
 
@@ -29,28 +30,30 @@ public class PlaylistsController {
     }
 
     @PostMapping("/user/post")
-    public void postPlaylist() {
-
+    public ResponseEntity<Playlists> postPlaylist(@Valid @RequestBody PlaylistsDto playlistsDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(playlistsService.createPlaylist(playlistsDto));
     }
 
     @PatchMapping("/user/{id}")
-    public void patchPlaylistById(@PathVariable UUID id) {
-
+    public ResponseEntity<Playlists> patchPlaylistById(@PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto ) {
+        return ResponseEntity.ok(playlistsService.updatePlaylistById(id, playlistsDto));
     }
 
     @DeleteMapping("/user/delete/{id}")
-    public void deletePlaylistById(@PathVariable UUID id) {
-
+    public ResponseEntity<Void> deletePlaylistById(@PathVariable UUID id) {
+        playlistsService.deletePlaylists(id);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/admin/delete/{id}")
-    public void adminDeletePlaylistById(@PathVariable UUID id){
-
+    public ResponseEntity<Void> adminDeletePlaylistById(@PathVariable UUID id){
+        playlistsService.deletePlaylists(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/admin/update/{id}")
-    public void adminPatchPlaylistById(@PathVariable UUID id) {
-
+    public ResponseEntity<Playlists> adminPatchPlaylistById(@PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto) {
+        return ResponseEntity.ok(playlistsService.updatePlaylistById(id, playlistsDto));
     }
 
 

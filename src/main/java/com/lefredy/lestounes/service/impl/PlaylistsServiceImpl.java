@@ -8,6 +8,7 @@ import com.lefredy.lestounes.service.PlaylistsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,10 +30,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
 
     @Override
     public Playlists createPlaylist(PlaylistsDto playlistDto) throws DocumentNotFoundException {
-        Playlists newPlaylist =  new Playlists();
-        newPlaylist.setName(playlistDto.getName());
-        newPlaylist.setTracks(playlistDto.getTracks());
-        return newPlaylist;
+        return playlistsRepository.save(new Playlists(playlistDto));
     }
 
     @Override
@@ -40,6 +38,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
         Playlists playlist = getPlaylistsById(id);
         playlist.setName(playlistsDto.getName());
         playlist.setTracks(playlistsDto.getTracks());
+        playlist.setUpdatedAt(new Date());
         return playlistsRepository.save(playlist);
     }
 
