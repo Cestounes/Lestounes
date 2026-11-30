@@ -15,9 +15,13 @@ public interface PlaylistsService {
 
     Playlists getPlaylistsById(UUID id) throws DocumentNotFoundException;
 
-    Playlists createPlaylist(PlaylistsDto playlistDto) throws DocumentNotFoundException;
+    Playlists createPlaylist(PlaylistsDto playlistDto, String username) throws DocumentNotFoundException;
 
-    Playlists updatePlaylistById(UUID id, PlaylistsDto playlistsDto) throws DocumentNotFoundException;
+    Playlists updatePlaylistById(UUID id, PlaylistsDto playlistsDto, String username) throws DocumentNotFoundException;
 
-    void deletePlaylists(UUID id) throws DocumentNotFoundException;
+    void deletePlaylistsById(UUID id, String username) throws DocumentNotFoundException;
+
+    void adminDeletePlaylistsById(UUID id) throws DocumentNotFoundException;
+
+    Playlists adminUpdatePlaylistsById(UUID id, PlaylistsDto playlistsDto) throws DocumentNotFoundException;
 }

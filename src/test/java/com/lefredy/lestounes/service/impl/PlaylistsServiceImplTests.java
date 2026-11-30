@@ -4,12 +4,14 @@ import com.lefredy.lestounes.dtos.user.PlaylistsDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
 import com.lefredy.lestounes.repository.PlaylistsRepository;
 import com.lefredy.lestounes.schemas.Playlists;
+import com.lefredy.lestounes.schemas.User;
+import com.lefredy.lestounes.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,12 +26,24 @@ public class PlaylistsServiceImplTests {
     private PlaylistsRepository playlistsRepository;
     @InjectMocks
     private PlaylistsServiceImpl playlistsService;
+    @Mock
+    private UserService userService;
 
     private PlaylistsDto dto(String name, List<UUID> tracks) {
         PlaylistsDto dto = new PlaylistsDto();
         dto.setName(name);
         dto.setTracks(tracks);
         return dto;
+    }
+    // Fake playlist with no owner
+    private Playlists playlistWithoutOwner() {
+        return new Playlists(dto("Old name", List.of()));
+    }
+    // Fake playlist with real owner
+    private Playlists playlistOwnedBy(String username) {
+        Playlists playlist = playlistWithoutOwner();
+        playlist.setUser(new User(username, "password"));
+        return playlist;
     }
 
     @Test
@@ -49,37 +63,95 @@ public class PlaylistsServiceImplTests {
         verify(playlistsRepository).findById(any(UUID.class));
     }
     @Test
-    void createPlaylist_savesNewPlaylistFromTheDto() {
-        List<UUID> tracks = List.of(UUID.randomUUID(), UUID.randomUUID());
+    void getPlaylistsById_returnsOnePlaylist() {
+        Playlists playlist = new Playlists(dto("Glad", List.of()));
+        when(playlistsRepository.findById(any(UUID.class))).thenReturn(Optional.of(playlist));
+
+        assertEquals(playlist, playlistsService.getPlaylistsById(UUID.randomUUID()));
+    }
+    @Test
+    void createPlaylist_savesNewPlaylistFromTheDtoToOwner() {
+        User owner = new User("Roach", "1234");
+        List<UUID> tracks = List.of(UUID.randomUUID());
+        when(userService.getByUsername("Roach")).thenReturn(owner);
         when(playlistsRepository.save(any(Playlists.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Playlists created = playlistsService.createPlaylist(dto("Glad", tracks));
+        Playlists created = playlistsService.createPlaylist(dto("Glad", tracks), "Roach");
 
-        ArgumentCaptor<Playlists> saved = ArgumentCaptor.forClass(Playlists.class);
-        verify(playlistsRepository).save(saved.capture());
-        assertSame(created, saved.getValue());
         assertNotNull(created.getId());
         assertEquals("Glad", created.getName());
         assertEquals(tracks, created.getTracks());
-        assertFalse(created.getDeleted());
+        assertSame(owner, created.getUser());
+        verify(playlistsRepository).save(created);
     }
     @Test
-    void updatePlaylistById_throwsDocumentNotFoundAndSavesNothing() {
+    void updatePlaylistById_throwsAccessDeniedWhenThePlaylistHasNoOwner() {
+        Playlists existing = new Playlists(dto("Cedric", List.of()));
+        when(playlistsRepository.findById(any(UUID.class))).thenReturn(Optional.of(existing));
+
+        assertThrows(AccessDeniedException.class,
+                () -> playlistsService.updatePlaylistById(existing.getId(), dto("Cedrik", List.of()), "Po"));
+        verify(playlistsRepository, never()).save(any());
+    }
+    @Test
+    void updatePlaylistById_otherUserIsDenied() {
+        Playlists existing = playlistOwnedBy("Roach");
+        when(playlistsRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+
+        assertThrows(AccessDeniedException.class,
+                () -> playlistsService.updatePlaylistById(existing.getId(), dto("New name", List.of()), "Glad"));
+        verify(playlistsRepository, never()).save(any());
+    }
+    @Test
+    void deletePlaylistsById_playlistWithoutOwnerIsDenied() {
+        Playlists existing = playlistWithoutOwner();
+        when(playlistsRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+
+        assertThrows(AccessDeniedException.class,
+                () -> playlistsService.deletePlaylistsById(existing.getId(), "Glad"));
+        verify(playlistsRepository, never()).deleteById(any());
+    }
+    @Test
+    void deletePlaylistsById_otherUserIsDenied() {
+        Playlists existing = playlistOwnedBy("Roach");
+        when(playlistsRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+
+        assertThrows(AccessDeniedException.class,
+                () -> playlistsService.deletePlaylistsById(existing.getId(), "Glad"));
+        verify(playlistsRepository, never()).deleteById(any());
+    }
+    @Test
+    void deletePlaylistsById_deletesIfThePlaylistExists() {
+        when(playlistsRepository.findById(any(UUID.class))).thenReturn(Optional.empty());
+
+        assertThrows(DocumentNotFoundException.class, () -> playlistsService.deletePlaylistsById(UUID.randomUUID(), "Cedrik"));
+        verify(playlistsRepository, never()).deleteById(any());
+    }
+    @Test
+    void adminUpdatePlaylistsById_throwsDocumentNotFoundAndSavesNothing() {
         when(playlistsRepository.findById(any(UUID.class))).thenReturn(Optional.empty());
 
         assertThrows(DocumentNotFoundException.class,
-                () -> playlistsService.updatePlaylistById(UUID.randomUUID(), dto("Glad", List.of())));
+                () -> playlistsService.adminUpdatePlaylistsById(UUID.randomUUID(), dto("Cedric", List.of())));
         verify(playlistsRepository, never()).save(any());
     }
-
     @Test
-    void deletePlaylists_deletesIfThePlaylistExists() {
+    void adminDeletePlaylistById_deletesWhenThePlaylistExists() {
         UUID id = UUID.randomUUID();
         when(playlistsRepository.existsById(id)).thenReturn(true);
 
-        playlistsService.deletePlaylists(id);
+        playlistsService.adminDeletePlaylistsById(id);
 
         verify(playlistsRepository).deleteById(id);
+    }
+
+    @Test
+    void adminDeletePlaylistById_throwsDocumentNotFoundWhenThePlaylistDoesNotExist() {
+        UUID id = UUID.randomUUID();
+        when(playlistsRepository.existsById(id)).thenReturn(false);
+
+        assertThrows(DocumentNotFoundException.class, () -> playlistsService.adminDeletePlaylistsById(id));
+        verify(playlistsRepository, never()).deleteById(any());
     }
 
 }

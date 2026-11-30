@@ -5,7 +5,9 @@ import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
 import com.lefredy.lestounes.repository.PlaylistsRepository;
 import com.lefredy.lestounes.schemas.Playlists;
 import com.lefredy.lestounes.service.PlaylistsService;
+import com.lefredy.lestounes.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -17,6 +19,8 @@ public class PlaylistsServiceImpl implements PlaylistsService {
 
     @Autowired
     private PlaylistsRepository playlistsRepository;
+    @Autowired
+    private UserService userService;
 
     @Override
     public List<Playlists> getPlaylist() throws DocumentNotFoundException {
@@ -29,13 +33,18 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     }
 
     @Override
-    public Playlists createPlaylist(PlaylistsDto playlistDto) throws DocumentNotFoundException {
-        return playlistsRepository.save(new Playlists(playlistDto));
+    public Playlists createPlaylist(PlaylistsDto playlistDto, String username) throws DocumentNotFoundException {
+        Playlists playlist = new Playlists(playlistDto);
+        playlist.setUser(userService.getByUsername(username));
+        return playlistsRepository.save(playlist);
     }
 
     @Override
-    public Playlists updatePlaylistById(UUID id, PlaylistsDto playlistsDto) throws DocumentNotFoundException {
+    public Playlists updatePlaylistById(UUID id, PlaylistsDto playlistsDto, String username) throws DocumentNotFoundException {
         Playlists playlist = getPlaylistsById(id);
+        if (playlist.getUser() == null || !playlist.getUser().getUsername().equals(username)) {
+            throw new AccessDeniedException("You do not have this playlist");
+        }
         playlist.setName(playlistsDto.getName());
         playlist.setTracks(playlistsDto.getTracks());
         playlist.setUpdatedAt(new Date());
@@ -43,10 +52,29 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     }
 
     @Override
-    public void deletePlaylists(UUID id) throws DocumentNotFoundException {
+    public void deletePlaylistsById(UUID id, String username) throws DocumentNotFoundException {
+        Playlists playlist = getPlaylistsById(id);
+        if (playlist.getUser() == null || !playlist.getUser().getUsername().equals(username)) {
+            throw new AccessDeniedException("You do not have this playlist");
+        }
+        playlistsRepository.deleteById(id);
+    }
+
+    @Override
+    public void adminDeletePlaylistsById(UUID id) throws DocumentNotFoundException {
         if (!playlistsRepository.existsById(id)) {
             throw new DocumentNotFoundException();
         }
         playlistsRepository.deleteById(id);
     }
+
+    @Override
+    public Playlists adminUpdatePlaylistsById(UUID id, PlaylistsDto playlistsDto) throws DocumentNotFoundException {
+        Playlists playlist = getPlaylistsById(id);
+        playlist.setName(playlistsDto.getName());
+        playlist.setTracks(playlistsDto.getTracks());
+        playlist.setUpdatedAt(new Date());
+        return playlistsRepository.save(playlist);
+    }
+
 }

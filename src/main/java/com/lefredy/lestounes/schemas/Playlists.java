@@ -1,5 +1,6 @@
 package com.lefredy.lestounes.schemas;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -11,6 +12,7 @@ import java.util.UUID;
 @Document
 public class Playlists {
     private UUID id;
+    @JsonIgnore
     private User user;
     @Indexed(unique = true)
     private String name;
