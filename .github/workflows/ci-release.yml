@@ -26,12 +26,22 @@ jobs:
         with:
           name: application-jar
           path: target/*.jar
-#      - name: publish jacoco tests
-#        if: always() && matrix.java == '25'
-#        uses: actions/upload-artifact@v5
-#        with:
-#          name: jacoco-reports
-#          path: target/site/jacoco
+  trivy-scan:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Trivy scan of the application (dependencies and secrets)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+
   build-and-push-image:
     needs: build-and-test
     if: github.event_name == 'push' && needs.build-and-test.result == 'success'
@@ -60,7 +70,23 @@ jobs:
 
       - name: Convert to lowercase
         run: echo "OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+      - name: Build Docker image for scanning (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: lestounes:scan
 
+      - name: Trivy scan of the image (fails on CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'lestounes:scan'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
@@ -70,7 +96,7 @@ jobs:
             ghcr.io/${{ env.OWNER_LC }}/lestounes:latest
             ghcr.io/${{ env.OWNER_LC }}/lestounes:${{ github.ref_name }}
   create-release:
-    needs: build-and-test
+    needs: [build-and-test, trivy-scan]
     if: github.event_name == 'push' && needs.build-and-test.result == 'success'
     runs-on: ubuntu-latest
     permissions:

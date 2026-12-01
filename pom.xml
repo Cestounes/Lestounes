@@ -131,6 +131,7 @@
                         <exclude>**/*WebConfiguration**</exclude>
                         <exclude>**/*PasswordConfiguration**</exclude>
                         <exclude>**/*SecurityConfig**</exclude>
+                        <exclude>**/dtos/**</exclude>
                     </excludes>
                 </configuration>
                 <executions>
