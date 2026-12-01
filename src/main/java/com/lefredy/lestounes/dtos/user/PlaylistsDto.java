@@ -9,8 +9,6 @@ import java.util.UUID;
 public class PlaylistsDto {
 
     @NotNull
-    @Indexed(unique = true)
-    @NotNull
     private String name;
     @NotNull
     private List<UUID> tracks;

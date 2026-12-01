@@ -30,29 +30,29 @@ public class PlaylistsController {
         return ResponseEntity.ok(playlistsService.getPlaylistsById(id));
     }
 
-    @PostMapping("/user/post")
+    @PostMapping("/user")
     public ResponseEntity<Playlists> postPlaylist(@AuthenticationPrincipal String username, @Valid @RequestBody PlaylistsDto playlistsDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(playlistsService.createPlaylist(playlistsDto, username));
     }
 
-    @PatchMapping("/user/{id}")
+    @PatchMapping("/user")
     public ResponseEntity<Playlists> patchPlaylistById(@AuthenticationPrincipal String username, @PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto ) {
         return ResponseEntity.ok(playlistsService.updatePlaylistById(id, playlistsDto, username));
     }
 
-    @DeleteMapping("/user/delete/{id}")
+    @DeleteMapping("/user")
     public ResponseEntity<Void> deletePlaylistById(@PathVariable UUID id, @AuthenticationPrincipal String username) {
         playlistsService.deletePlaylistsById(id, username);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/admin/delete/{id}")
+    @DeleteMapping("/admin")
     public ResponseEntity<Void> adminDeletePlaylistById(@PathVariable UUID id){
         playlistsService.adminDeletePlaylistsById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/admin/update/{id}")
+    @PatchMapping("/admin")
     public ResponseEntity<Playlists> adminPatchPlaylistById(@PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto) {
         return ResponseEntity.ok(playlistsService.adminUpdatePlaylistsById(id, playlistsDto));
     }

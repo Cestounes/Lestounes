@@ -8,7 +8,6 @@ import java.util.UUID;
 
 public class PlaylistsUpdateDto {
 
-    @Indexed(unique = true)
     private Optional<String> name = Optional.empty();
     private Optional<List<UUID>> tracks = Optional.empty();
 
