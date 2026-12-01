@@ -51,6 +51,7 @@ jobs:
         uses: actions/download-artifact@v5
         with:
           name: application-jar
+          path: target/
       - name: Build Docker Image
         run: docker build -t lestounes:${{ github.sha }} .
       - name: Trivy Scan report
@@ -59,14 +60,14 @@ jobs:
           image-ref: 'lestounes:${{ github.sha }}'
           format: 'sarif'
           output: 'trivy-results.sarif'
-          ignored-unfixed: true
+          ignore-unfixed: true
           vuln-type: 'os,library'
-          severity: 'CRITICAL_HIGH'
+          severity: 'CRITICAL,HIGH'
       - name : Upload Trivy results to security tab
         if: always()
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif-file: 'trivy-results.sarif'
+          sarif_file: 'trivy-results.sarif'
       - name: publish trivy report
         if: always()
         uses: actions/upload-artifact@v5
@@ -78,8 +79,8 @@ jobs:
         with:
           image-ref: 'lestounes:${{ github.sha }}'
           format: 'table'
-          exit: '1'
-          ignored-unfixed: true
+          exit-code: '1'
+          ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
 
