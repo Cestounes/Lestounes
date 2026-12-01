@@ -107,20 +107,23 @@ public class PlaylistsControllerTest {
         verify(playlistsService).getPlaylistsById(playlist.getId());
     }
     @Test
-    void getPlaylistById_doesNotExposeTheOwner() throws Exception {
+    void getPlaylistById_exposesOnlyTheOwnerId() throws Exception {
         Playlists playlist = playlist("Glad");
-        playlist.setUser(new User("Roach", "secret-hash"));
+        User owner = new User("Roach", "secret-hash");
+        playlist.setUser(owner);
         when(playlistsService.getPlaylistsById(playlist.getId())).thenReturn(playlist);
 
         mockMvc.perform(get(URL + "/" + playlist.getId()).header("Authorization", AUTH))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.user").doesNotExist());
+                .andExpect(jsonPath("$.userId").value(owner.getId().toString()))
+                .andExpect(jsonPath("$.user").doesNotExist())
+                .andExpect(jsonPath("$.password").doesNotExist());
     }
     @Test
     void postPlaylist_returns201AndTheCreatedPlaylistForUser() throws Exception {
         when(playlistsService.createPlaylist(any(PlaylistsDto.class), eq("Glad"))).thenReturn(playlist("Glad"));
 
-        mockMvc.perform(post(URL + "/user/post")
+        mockMvc.perform(post(URL + "/user")
                         .header("Authorization", AUTH)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body("Glad")))
@@ -131,7 +134,7 @@ public class PlaylistsControllerTest {
     }
     @Test
     void postPlaylist_returns400WhenTheNameIsMissing() throws Exception {
-        mockMvc.perform(post(URL + "/user/post")
+        mockMvc.perform(post(URL + "/user")
                         .header("Authorization", AUTH)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -174,7 +177,7 @@ public class PlaylistsControllerTest {
     void deletePlaylistById_returns204ForUser() throws Exception {
         UUID id = UUID.randomUUID();
 
-        mockMvc.perform(delete(URL + "/user/delete/" + id).header("Authorization", AUTH))
+        mockMvc.perform(delete(URL + "/user/" + id).header("Authorization", AUTH))
                 .andExpect(status().isNoContent());
 
         verify(playlistsService).deletePlaylistsById(id, "Glad");
@@ -183,7 +186,7 @@ public class PlaylistsControllerTest {
     void adminDeletePlaylistById_returns204() throws Exception {
         UUID id = UUID.randomUUID();
 
-        mockMvc.perform(delete(URL + "/admin/delete/" + id).header("Authorization", AUTH))
+        mockMvc.perform(delete(URL + "/admin/" + id).header("Authorization", AUTH))
                 .andExpect(status().isNoContent());
 
         verify(playlistsService).adminDeletePlaylistsById(id);
@@ -194,7 +197,7 @@ public class PlaylistsControllerTest {
         when(playlistsService.adminUpdatePlaylistsById(eq(playlist.getId()), any(PlaylistsDto.class)))
                 .thenReturn(playlist);
 
-        mockMvc.perform(patch(URL + "/admin/update/" + playlist.getId())
+        mockMvc.perform(patch(URL + "/admin/" + playlist.getId())
                         .header("Authorization", AUTH)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body("New name")))

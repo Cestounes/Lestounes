@@ -1,7 +1,7 @@
 package com.lefredy.lestounes.controller;
 
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
-import com.lefredy.lestounes.schemas.Playlists;
+import com.lefredy.lestounes.dtos.user.PlaylistsResponseDto;
 import com.lefredy.lestounes.service.PlaylistsService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,41 +21,40 @@ public class PlaylistsController {
     private PlaylistsService playlistsService;
 
     @GetMapping("")
-    public ResponseEntity<List<Playlists>> getPlaylist() {
-        return ResponseEntity.ok(playlistsService.getPlaylist());
+    public ResponseEntity<List<PlaylistsResponseDto>> getPlaylist() {
+        return ResponseEntity.ok(playlistsService.getPlaylist().stream().map(PlaylistsResponseDto::new).toList());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Playlists> getPlaylistById(@PathVariable UUID id){
-        return ResponseEntity.ok(playlistsService.getPlaylistsById(id));
+    public ResponseEntity<PlaylistsResponseDto> getPlaylistById(@PathVariable UUID id){
+        return ResponseEntity.ok(new PlaylistsResponseDto(playlistsService.getPlaylistsById(id)));
     }
 
     @PostMapping("/user")
-    public ResponseEntity<Playlists> postPlaylist(@AuthenticationPrincipal String username, @Valid @RequestBody PlaylistsDto playlistsDto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(playlistsService.createPlaylist(playlistsDto, username));
+    public ResponseEntity<PlaylistsResponseDto> postPlaylist(@AuthenticationPrincipal String username, @Valid @RequestBody PlaylistsDto playlistsDto) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new PlaylistsResponseDto(playlistsService.createPlaylist(playlistsDto, username)));
     }
 
-    @PatchMapping("/user")
-    public ResponseEntity<Playlists> patchPlaylistById(@AuthenticationPrincipal String username, @PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto ) {
-        return ResponseEntity.ok(playlistsService.updatePlaylistById(id, playlistsDto, username));
+    @PatchMapping("/user/{id}")
+    public ResponseEntity<PlaylistsResponseDto> patchPlaylistById(@AuthenticationPrincipal String username, @PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto) {
+        return ResponseEntity.ok(new PlaylistsResponseDto(playlistsService.updatePlaylistById(id, playlistsDto, username)));
     }
 
-    @DeleteMapping("/user")
+    @DeleteMapping("/user/{id}")
     public ResponseEntity<Void> deletePlaylistById(@PathVariable UUID id, @AuthenticationPrincipal String username) {
         playlistsService.deletePlaylistsById(id, username);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/admin")
+    @DeleteMapping("/admin/{id}")
     public ResponseEntity<Void> adminDeletePlaylistById(@PathVariable UUID id){
         playlistsService.adminDeletePlaylistsById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/admin")
-    public ResponseEntity<Playlists> adminPatchPlaylistById(@PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto) {
-        return ResponseEntity.ok(playlistsService.adminUpdatePlaylistsById(id, playlistsDto));
+    @PatchMapping("/admin/{id}")
+    public ResponseEntity<PlaylistsResponseDto> adminPatchPlaylistById(@PathVariable UUID id, @Valid @RequestBody PlaylistsDto playlistsDto) {
+        return ResponseEntity.ok(new PlaylistsResponseDto(playlistsService.adminUpdatePlaylistsById(id, playlistsDto)));
     }
-
-
 }

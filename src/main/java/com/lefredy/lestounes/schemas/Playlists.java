@@ -12,7 +12,6 @@ import java.util.UUID;
 @Document
 public class Playlists {
     private UUID id;
-    @JsonIgnore
     private User user;
     @Indexed(unique = true)
     private String name;
