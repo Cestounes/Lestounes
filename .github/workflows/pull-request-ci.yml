@@ -54,7 +54,7 @@ jobs:
       - name: Build Docker Image
         run: docker build -t lestounes:${{ github.sha }} .
       - name: Trivy Scan report
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'lestounes:${{ github.sha }}'
           format: 'sarif'
@@ -64,7 +64,7 @@ jobs:
           severity: 'CRITICAL_HIGH'
       - name : Upload Trivy results to security tab
         if: always()
-        uses: github/codesql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif-file: 'trivy-results.sarif'
       - name: publish trivy report
@@ -74,7 +74,7 @@ jobs:
           name: trivy-results
           path: trivy-results.sarif
       - name: Trivy scan (fails on CRITICAL AND HIGH)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'lestounes:${{ github.sha }}'
           format: 'table'
