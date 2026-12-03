@@ -7,11 +7,8 @@ import com.lefredy.lestounes.service.TracksService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
-import org.springframework.http.ContentDisposition;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.http.ResponseEntity;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -49,5 +46,9 @@ public class TracksController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
                 .body(resource);
 
+    }
+    @PostMapping("/fake")
+    public ResponseEntity<Tracks> createFakeTrack() {
+        return ResponseEntity.status(HttpStatus.CREATED).body(tracksService.createFakeTrack());
     }
 }

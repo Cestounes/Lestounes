@@ -1,100 +1,83 @@
 package com.lefredy.lestounes.dtos.user;
 
 import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 
 import java.util.Date;
+import java.util.Optional;
 
 public class TracksFilterDto {
-    @Size(min=3,max=100)
-    @NotNull
-    @NotBlank
-    String genre;
-    @Size(min=3,max=150)
-    @NotNull
-    @NotBlank
-    String title;
-    @Size(min=3, max=100)
-    @NotNull
-    @NotBlank
-    String album;
-    @Size(min=3, max=200)
-    @NotNull
-    @NotBlank
-    String artists;
-    @Size(min=3, max=200)
-    @NotNull
-    @NotBlank
-    String albumArtist;
-    Integer page = 0;
-    @Max(1000)
-    Integer pageNbLimit = 100;
-    Date updatedAt;
+    Optional<@Size(max = 100) String> genre = Optional.empty();
+    Optional<@Size(max = 150) String> title = Optional.empty();
+    Optional<@Size(max = 100) String> album = Optional.empty();
+    Optional<@Size(max = 150) String> artists = Optional.empty();
+    Optional<@Size(max = 150) String> albumArtist = Optional.empty();
+    Optional<@Min(0) Integer> page = Optional.empty();
+    Optional<@Min(1) @Max(1000) Integer> pageNbLimit = Optional.empty();
+    Optional<Date> updatedSince = Optional.empty();
 
-    public String getGenre() {
+    public Optional<String> getGenre() {
         return genre;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public String getAlbum() {
-        return album;
-    }
-
-    public void setGenre(String genre) {
+    public void setGenre(Optional<String> genre) {
         this.genre = genre;
     }
 
-    public void setTitle(String title) {
+    public Optional<String> getTitle() {
+        return title;
+    }
+
+    public void setTitle(Optional<String> title) {
         this.title = title;
     }
 
-    public void setAlbum(String album) {
+    public Optional<String> getAlbum() {
+        return album;
+    }
+
+    public void setAlbum(Optional<String> album) {
         this.album = album;
     }
 
-    public void setArtists(String artists) {
-        this.artists = artists;
-    }
-
-    public void setAlbumArtist(String albumArtist) {
-        this.albumArtist = albumArtist;
-    }
-
-    public void setPage(Integer page) {
-        this.page = page;
-    }
-
-    public void setPageNbLimit(Integer pageNbLimit) {
-        this.pageNbLimit = pageNbLimit;
-    }
-
-    public void setUpdatedAt(Date updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
-    public String getArtists() {
+    public Optional<String> getArtists() {
         return artists;
     }
 
-    public String getAlbumArtist() {
-        return albumArtist;
+    public void setArtists(Optional<String> artists) {
+        this.artists = artists;
     }
 
-    public int getPage() {
+    public Optional<Integer> getPage() {
         return page;
     }
 
-    public int getPageNbLimit() {
+    public void setPage(Optional<Integer> page) {
+        this.page = page;
+    }
+
+    public Optional<String> getAlbumArtist() {
+        return albumArtist;
+    }
+
+    public void setAlbumArtist(Optional<String> albumArtist) {
+        this.albumArtist = albumArtist;
+    }
+
+    public Optional<Date> getUpdatedSince() {
+        return updatedSince;
+    }
+
+    public void setUpdatedSince(Optional<Date> updatedSince) {
+        this.updatedSince = updatedSince;
+    }
+
+    public Optional<Integer> getPageNbLimit() {
         return pageNbLimit;
     }
 
-    public Date getUpdatedAt() {
-        return updatedAt;
+    public void setPageNbLimit(Optional<Integer> pageNbLimit) {
+        this.pageNbLimit = pageNbLimit;
     }
-
 }

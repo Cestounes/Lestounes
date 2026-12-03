@@ -7,6 +7,8 @@ import com.lefredy.lestounes.schemas.Tracks;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
+import org.bson.Document;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -42,8 +44,8 @@ public class TracksServiceImplTests {
     void getTracksFiltered_returnsTheTracksFoundByMongo() {
 
         TracksFilterDto tracksFilterDto = new TracksFilterDto();
-        tracksFilterDto.setPage(0);
-        tracksFilterDto.setPageNbLimit(10);
+        tracksFilterDto.setPage(Optional.of(0));
+        tracksFilterDto.setPageNbLimit(Optional.of(10));
         List<Tracks> tracks = List.of(new Tracks(), new Tracks());
         when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(tracks);
 
@@ -83,14 +85,14 @@ public class TracksServiceImplTests {
     @Test
     void getTracksFiltered_withEveryFilter_stillReturnsTheTracks() {
         TracksFilterDto tracksFilterDto = new TracksFilterDto();
-        tracksFilterDto.setTitle("Roach");
-        tracksFilterDto.setArtists("Glad");
-        tracksFilterDto.setAlbum("Single");
-        tracksFilterDto.setAlbumArtist("Glad");
-        tracksFilterDto.setGenre("JAZZ");
-        tracksFilterDto.setUpdatedAt(new Date());
-        tracksFilterDto.setPage(1);
-        tracksFilterDto.setPageNbLimit(5);
+        tracksFilterDto.setTitle(Optional.of("Roach"));
+        tracksFilterDto.setArtists(Optional.of("Glad"));
+        tracksFilterDto.setAlbum(Optional.of("Single"));
+        tracksFilterDto.setAlbumArtist(Optional.of("Glad"));
+        tracksFilterDto.setGenre(Optional.of("JAZZ"));
+        tracksFilterDto.setUpdatedSince(Optional.of(new Date()));
+        tracksFilterDto.setPage(Optional.of(1));
+        tracksFilterDto.setPageNbLimit(Optional.of(5));
 
         when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of(new Tracks()));
 
@@ -98,5 +100,49 @@ public class TracksServiceImplTests {
 
         assertEquals(1, result.size());
         verify(mongoTemplate).find(any(Query.class), eq(Tracks.class));
+    }
+
+    private Query capturedQuery() {
+        ArgumentCaptor<Query> captor = ArgumentCaptor.forClass(Query.class);
+        verify(mongoTemplate).find(captor.capture(), eq(Tracks.class));
+        return captor.getValue();
+    }
+
+    @Test
+    void getTracksFiltered_noFilters_usesDefaultPagingAndNoCriteria() {
+        when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of());
+
+        tracksServiceImpl.getTracksFiltered(new TracksFilterDto());
+
+        Query query = capturedQuery();
+        assertTrue(query.getQueryObject().isEmpty());
+        assertEquals(100, query.getLimit());
+        assertEquals(0, query.getSkip());
+    }
+
+    @Test
+    void getTracksFiltered_blankValuesAreIgnored() {
+        TracksFilterDto dto = new TracksFilterDto();
+        dto.setTitle(Optional.of("  "));
+        dto.setGenre(Optional.of(""));
+        when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of());
+
+        tracksServiceImpl.getTracksFiltered(dto);
+
+        assertTrue(capturedQuery().getQueryObject().isEmpty());
+    }
+
+    @Test
+    void getTracksFiltered_genreIsLowercasedAndUpdatedSinceIsApplied() {
+        TracksFilterDto dto = new TracksFilterDto();
+        dto.setGenre(Optional.of("JAZZ"));
+        dto.setUpdatedSince(Optional.of(new Date(0)));
+        when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of());
+
+        tracksServiceImpl.getTracksFiltered(dto);
+
+        Document q = capturedQuery().getQueryObject();
+        assertEquals("jazz", q.get("genres"));
+        assertTrue(q.containsKey("updatedAt"));
     }
 }

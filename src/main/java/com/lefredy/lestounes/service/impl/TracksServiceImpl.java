@@ -18,9 +18,8 @@ import org.springframework.stereotype.Service;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.List;
-import java.util.Locale;
-import java.util.UUID;
+import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 
 @Service
@@ -34,7 +33,8 @@ public class TracksServiceImpl implements TracksService {
 
     @Value("${MUSIC_ROOT:./music}")
     private String musicRoot;
-
+    private static final List<String> FAKE_ARTISTS = List.of("Glad", "Roach", "Cedric", "Po");
+    private static final List<String> FAKE_GENRES = List.of("jazz", "rock", "pop", "metal");
     @Override
     public List<Tracks> getTracksFiltered(TracksFilterDto tracksFilterDto) {
         Query query = new Query();
@@ -44,20 +44,26 @@ public class TracksServiceImpl implements TracksService {
         addContainsFilter(query, "album", tracksFilterDto.getAlbum());
         addContainsFilter(query, "albumArtist", tracksFilterDto.getAlbumArtist());
 
-        if (tracksFilterDto.getGenre() != null) {
-            query.addCriteria(Criteria.where("genres").is(tracksFilterDto.getGenre().toLowerCase(Locale.ROOT)));
-        }
+        tracksFilterDto.getGenre()
+                .filter(genre -> !genre.isBlank())
+                .ifPresent(genre -> query.addCriteria(Criteria.where("genres").is(genre.toLowerCase(Locale.ROOT))));
 
-        query.with(PageRequest.of(tracksFilterDto.getPage(), tracksFilterDto.getPageNbLimit(), Sort.by("title")));
+        tracksFilterDto.getUpdatedSince()
+                .ifPresent(since -> query.addCriteria(Criteria.where("updatedAt").gte(since)));
+
+        query.with(PageRequest.of(
+                tracksFilterDto.getPage().orElse(0),
+                tracksFilterDto.getPageNbLimit().orElse(100),
+                Sort.by("title")));
 
         return mongoTemplate.find(query, Tracks.class);
     }
 
-    private void addContainsFilter(Query query, String field, String value){
-        if (value != null && !value.isBlank()) {
-            query.addCriteria(Criteria.where(field).regex(Pattern.quote(value),"i"));
-        }
+    private void addContainsFilter(Query query, String field, Optional<String> value) {
+        value.filter(text -> !text.isBlank())
+                .ifPresent(text -> query.addCriteria(Criteria.where(field).regex(Pattern.quote(text), "i")));
     }
+
     @Override
     public Tracks getTrackById(UUID id) throws DocumentNotFoundException {
         return tracksRepository.findById(id).orElseThrow(DocumentNotFoundException::new);
@@ -74,5 +80,29 @@ public class TracksServiceImpl implements TracksService {
         }
 
         return resource;
+    }
+    @Override
+    public Tracks createFakeTrack() {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        String suffix = UUID.randomUUID().toString().substring(0, 8); // title must be unique
+
+        Tracks track = new Tracks();
+        track.setId(UUID.randomUUID());
+        track.setTitle("Fake Track " + suffix);
+        track.setPath("fake/" + suffix + ".mp3");
+        track.setLength(random.nextLong(60, 480));
+        track.setArtists(List.of(FAKE_ARTISTS.get(random.nextInt(FAKE_ARTISTS.size()))));
+        track.setAlbum("Fake Album " + random.nextInt(1, 20));
+        track.setAlbumArtist(track.getArtists().get(0));
+        track.setComposer("Fake Composer " + random.nextInt(1, 10));
+        track.setDate(new Date());
+        track.setGenres(List.of(FAKE_GENRES.get(random.nextInt(FAKE_GENRES.size()))));
+        track.setTrackNumber(random.nextInt(1, 15));
+        track.setDiscNumber(random.nextInt(1, 3));
+        track.setComment("Generated for testing");
+        track.setUpdatedAt(new Date());
+        track.setDeleted(false);
+
+        return tracksRepository.save(track);
     }
 }

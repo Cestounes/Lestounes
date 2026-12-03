@@ -1,0 +1,54 @@
+### Run the requests from top to bottom.
+
+@host = http://localhost:9080
+@username = Glad
+@password = 1234
+
+POST {{host}}/api/v1/users/auth/public/sign-up
+Content-Type: application/json
+
+{"username": "{{username}}", "password": "{{password}}"}
+
+### 2. Log in then the response body is the JWT, saved in token
+POST {{host}}/api/v1/users/auth/public/login
+Content-Type: application/json
+
+{"username": "{{username}}", "password": "{{password}}"}
+
+> {%
+    client.global.set("token", response.body.trim());
+    client.test("login returns 200", function () {
+        client.assert(response.status === 200, "got " + response.status);
+    });
+%}
+
+### 3. Create a fake track (saved in MongoDB) then its id is saved in trackId
+POST {{host}}/api/v1/library/track/fake
+Authorization: Bearer {{token}}
+
+> {%
+    client.global.set("trackId", response.body.id);
+    client.test("fake track created (201)", function () {
+        client.assert(response.status === 201, "got " + response.status);
+        client.assert(response.body.id, "no id in the response");
+    });
+%}
+
+### 4. Read it back by id (proves it was stored in MongoDB)
+GET {{host}}/api/v1/library/track/{{trackId}}
+Authorization: Bearer {{token}}
+
+> {%
+    client.test("track found in MongoDB", function () {
+        client.assert(response.status === 200, "got " + response.status);
+        client.assert(response.body.id === client.global.get("trackId"), "id mismatch");
+    });
+%}
+
+### 5. List the fake track
+GET {{host}}/api/v1/library/track
+Authorization: Bearer {{token}}
+
+### 6. Search only fake track (uses the filters)
+GET {{host}}/api/v1/library/track?title=Fake&pageNbLimit=10
+Authorization: Bearer {{token}}

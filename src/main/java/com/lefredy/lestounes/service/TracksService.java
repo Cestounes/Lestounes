@@ -15,4 +15,6 @@ public interface TracksService {
 
     Resource getTrackFileById(UUID id);
 
+    Tracks createFakeTrack();
+
 }
