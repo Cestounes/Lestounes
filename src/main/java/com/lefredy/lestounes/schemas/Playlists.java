@@ -12,7 +12,7 @@ import java.util.UUID;
 @Document
 public class Playlists {
     private UUID id;
-    private User user;
+    private UUID userId;
     @Indexed(unique = true)
     private String name;
     private List<UUID> tracks;
@@ -47,12 +47,12 @@ public class Playlists {
         this.name = name;
     }
 
-    public User getUser() {
-        return user;
+    public UUID getUserId() {
+        return userId;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setUserId(UUID userId) {
+        this.userId = userId;
     }
 
     public List<UUID> getTracks() {
@@ -79,5 +79,3 @@ public class Playlists {
         this.deleted = deleted;
     }
 }
-
-

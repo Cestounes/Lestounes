@@ -15,7 +15,7 @@ public class PlaylistsResponseDto {
     public PlaylistsResponseDto(Playlists playlists) {
         this.id = playlists.getId();
         this.name = playlists.getName();
-        this.userId = playlists.getUser() == null ? null : playlists.getUser().getId();
+        this.userId = playlists.getUserId();
         this.tracks = playlists.getTracks();
     }
 

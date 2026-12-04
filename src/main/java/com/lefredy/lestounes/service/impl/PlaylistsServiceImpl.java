@@ -35,14 +35,15 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     @Override
     public Playlists createPlaylist(PlaylistsDto playlistDto, String username) throws DocumentNotFoundException {
         Playlists playlist = new Playlists(playlistDto);
-        playlist.setUser(userService.getByUsername(username));
+        playlist.setUserId(userService.getByUsername(username).getId());
         return playlistsRepository.save(playlist);
     }
 
     @Override
-    public Playlists updatePlaylistById(UUID id, PlaylistsDto playlistsDto, String username) throws DocumentNotFoundException {
+    public Playlists updatePlaylistById(UUID id, PlaylistsDto playlistsDto, String username)
+            throws DocumentNotFoundException {
         Playlists playlist = getPlaylistsById(id);
-        if (playlist.getUser() == null || !playlist.getUser().getUsername().equals(username)) {
+        if (!userService.getByUsername(username).getId().equals(playlist.getUserId())) {
             throw new AccessDeniedException("You do not have this playlist");
         }
         playlist.setName(playlistsDto.getName());
@@ -54,7 +55,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     @Override
     public void deletePlaylistsById(UUID id, String username) throws DocumentNotFoundException {
         Playlists playlist = getPlaylistsById(id);
-        if (playlist.getUser() == null || !playlist.getUser().getUsername().equals(username)) {
+        if (!userService.getByUsername(username).getId().equals(playlist.getUserId())) {
             throw new AccessDeniedException("You do not have this playlist");
         }
         playlistsRepository.deleteById(id);

@@ -1,6 +1,5 @@
 package com.lefredy.lestounes.schemas;
 
-
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
 import org.junit.jupiter.api.Test;
 
@@ -29,6 +28,7 @@ public class PlaylistsTest {
         assertEquals(list, playlists.getTracks());
         assertFalse(playlists.getDeleted());
     }
+
     @Test
     void constructor_setsUpdatedAt() {
         PlaylistsDto dto = new PlaylistsDto();
@@ -46,7 +46,7 @@ public class PlaylistsTest {
 
         assertNull(playlists.getId());
         assertNull(playlists.getName());
-        assertNull(playlists.getUser());
+        assertNull(playlists.getUserId());
         assertNull(playlists.getTracks());
         assertNull(playlists.getUpdatedAt());
         assertNull(playlists.getDeleted());

@@ -24,6 +24,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.List;
 import java.util.UUID;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -110,7 +112,7 @@ public class PlaylistsControllerTest {
     void getPlaylistById_exposesOnlyTheOwnerId() throws Exception {
         Playlists playlist = playlist("Glad");
         User owner = new User("Roach", "secret-hash");
-        playlist.setUser(owner);
+        playlist.setUserId(owner.getId());
         when(playlistsService.getPlaylistsById(playlist.getId())).thenReturn(playlist);
 
         mockMvc.perform(get(URL + "/" + playlist.getId()).header("Authorization", AUTH))

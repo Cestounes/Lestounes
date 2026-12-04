@@ -18,6 +18,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -42,7 +43,7 @@ public class PlaylistsServiceImplTests {
     // Fake playlist with real owner
     private Playlists playlistOwnedBy(String username) {
         Playlists playlist = playlistWithoutOwner();
-        playlist.setUser(new User(username, "password"));
+        playlist.setUserId(new User(username, "password").getId());
         return playlist;
     }
 
@@ -81,13 +82,14 @@ public class PlaylistsServiceImplTests {
         assertNotNull(created.getId());
         assertEquals("Glad", created.getName());
         assertEquals(tracks, created.getTracks());
-        assertSame(owner, created.getUser());
+        assertEquals(owner.getId(), created.getUserId());
         verify(playlistsRepository).save(created);
     }
     @Test
     void updatePlaylistById_throwsAccessDeniedWhenThePlaylistHasNoOwner() {
         Playlists existing = new Playlists(dto("Cedric", List.of()));
         when(playlistsRepository.findById(any(UUID.class))).thenReturn(Optional.of(existing));
+        when(userService.getByUsername("Po")).thenReturn(new User("Po", "password"));
 
         assertThrows(AccessDeniedException.class,
                 () -> playlistsService.updatePlaylistById(existing.getId(), dto("Cedrik", List.of()), "Po"));
@@ -97,6 +99,7 @@ public class PlaylistsServiceImplTests {
     void updatePlaylistById_otherUserIsDenied() {
         Playlists existing = playlistOwnedBy("Roach");
         when(playlistsRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+        when(userService.getByUsername("Glad")).thenReturn(new User("Glad", "password"));
 
         assertThrows(AccessDeniedException.class,
                 () -> playlistsService.updatePlaylistById(existing.getId(), dto("New name", List.of()), "Glad"));
@@ -106,6 +109,7 @@ public class PlaylistsServiceImplTests {
     void deletePlaylistsById_playlistWithoutOwnerIsDenied() {
         Playlists existing = playlistWithoutOwner();
         when(playlistsRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+        when(userService.getByUsername("Glad")).thenReturn(new User("Glad", "password"));
 
         assertThrows(AccessDeniedException.class,
                 () -> playlistsService.deletePlaylistsById(existing.getId(), "Glad"));
@@ -115,6 +119,7 @@ public class PlaylistsServiceImplTests {
     void deletePlaylistsById_otherUserIsDenied() {
         Playlists existing = playlistOwnedBy("Roach");
         when(playlistsRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+        when(userService.getByUsername("Glad")).thenReturn(new User("Glad", "password"));
 
         assertThrows(AccessDeniedException.class,
                 () -> playlistsService.deletePlaylistsById(existing.getId(), "Glad"));
