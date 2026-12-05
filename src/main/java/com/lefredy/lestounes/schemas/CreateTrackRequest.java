@@ -5,7 +5,6 @@ import com.lefredy.lestounes.dtos.user.CreateTrackRequestDto;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,56 +13,51 @@ import java.util.UUID;
 public class CreateTrackRequest {
     @Id
     private UUID id;
-    private EnumSet<eRequestTrackType> type;
+    private eRequestTrackType type;
     private String url;
-    private Boolean useMusicnn;
-    private Optional<String> setTitle = Optional.empty();
-    private Optional<List<String>> setArtists = Optional.empty();
-    private Optional<String> setAlbumArtist = Optional.empty();
-    private Optional<String> setAlbum = Optional.empty();
-    private Optional<Integer> setTrackNumber = Optional.empty();
-    private Optional<List<String>> setGenres = Optional.empty();
-    private Optional<Short> setYear = Optional.empty();
+    private Boolean useMusicnn = false;
+    private String setTitle;
+    private List<String> setArtists;
+    private String setAlbumArtist;
+    private String setAlbum;
+    private Integer setTrackNumber;
+    private List<String> setGenres;
+    private Short setYear;
 
     public CreateTrackRequest() {
-
     }
 
-    public CreateTrackRequest(CreateTrackRequestDto createTrackRequestDto) {
+    public CreateTrackRequest(CreateTrackRequestDto dto) {
         this.id = UUID.randomUUID();
-        this.type = createTrackRequestDto.getType();
-        this.url = createTrackRequestDto.getUrl();
-        this.useMusicnn = createTrackRequestDto.getUseMusicnn();
-        this.setTitle = createTrackRequestDto.getSetTitle();
-        this.setArtists = createTrackRequestDto.getSetArtists();
-        this.setAlbum = createTrackRequestDto.getSetAlbum();
-        this.setAlbumArtist = createTrackRequestDto.getSetAlbumArtist();
-        this.setTrackNumber = createTrackRequestDto.getSetTrackNumber();
-        this.setGenres = createTrackRequestDto.getSetGenres();
-        this.setYear = createTrackRequestDto.getSetYear();
-
+        this.type = dto.getType();
+        this.url = dto.getUrl();
+        this.useMusicnn = Boolean.TRUE.equals(dto.getUseMusicnn());
+        this.setTitle = dto.getSetTitle().orElse(null);
+        this.setArtists = dto.getSetArtists().orElse(null);
+        this.setAlbumArtist = dto.getSetAlbumArtist().orElse(null);
+        this.setAlbum = dto.getSetAlbum().orElse(null);
+        this.setTrackNumber = dto.getSetTrackNumber().orElse(null);
+        this.setGenres = dto.getSetGenres().orElse(null);
+        this.setYear = dto.getSetYear().orElse(null);
     }
 
     public UUID getId() {
         return id;
     }
-
     public void setId(UUID id) {
         this.id = id;
     }
 
-    public EnumSet<eRequestTrackType> getType() {
+    public eRequestTrackType getType() {
         return type;
     }
-
-    public void setType(EnumSet<eRequestTrackType> type) {
+    public void setType(eRequestTrackType type) {
         this.type = type;
     }
 
     public String getUrl() {
         return url;
     }
-
     public void setUrl(String url) {
         this.url = url;
     }
@@ -71,64 +65,56 @@ public class CreateTrackRequest {
     public Boolean getUseMusicnn() {
         return useMusicnn;
     }
-
     public void setUseMusicnn(Boolean useMusicnn) {
         this.useMusicnn = useMusicnn;
     }
 
     public Optional<String> getSetTitle() {
-        return setTitle;
+        return Optional.ofNullable(setTitle);
     }
-
-    public void setSetTitle(Optional<String> setTitle) {
+    public void setSetTitle(String setTitle) {
         this.setTitle = setTitle;
     }
 
     public Optional<List<String>> getSetArtists() {
-        return setArtists;
+        return Optional.ofNullable(setArtists);
     }
-
-    public void setSetArtists(Optional<List<String>> setArtists) {
+    public void setSetArtists(List<String> setArtists) {
         this.setArtists = setArtists;
     }
 
     public Optional<String> getSetAlbumArtist() {
-        return setAlbumArtist;
+        return Optional.ofNullable(setAlbumArtist);
     }
-
-    public void setSetAlbumArtist(Optional<String> setAlbumArtist) {
+    public void setSetAlbumArtist(String setAlbumArtist) {
         this.setAlbumArtist = setAlbumArtist;
     }
 
     public Optional<String> getSetAlbum() {
-        return setAlbum;
+        return Optional.ofNullable(setAlbum);
     }
-
-    public void setSetAlbum(Optional<String> setAlbum) {
+    public void setSetAlbum(String setAlbum) {
         this.setAlbum = setAlbum;
     }
 
     public Optional<Integer> getSetTrackNumber() {
-        return setTrackNumber;
+        return Optional.ofNullable(setTrackNumber);
     }
-
-    public void setSetTrackNumber(Optional<Integer> setTrackNumber) {
+    public void setSetTrackNumber(Integer setTrackNumber) {
         this.setTrackNumber = setTrackNumber;
     }
 
     public Optional<List<String>> getSetGenres() {
-        return setGenres;
+        return Optional.ofNullable(setGenres);
     }
-
-    public void setSetGenres(Optional<List<String>> setGenres) {
+    public void setSetGenres(List<String> setGenres) {
         this.setGenres = setGenres;
     }
 
     public Optional<Short> getSetYear() {
-        return setYear;
+        return Optional.ofNullable(setYear);
     }
-
-    public void setSetYear(Optional<Short> setYear) {
+    public void setSetYear(Short setYear) {
         this.setYear = setYear;
     }
 }

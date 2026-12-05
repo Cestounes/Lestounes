@@ -20,7 +20,7 @@ public class CreateTrackRequestServiceImpl implements CreateTrackRequestService 
     private CreateTrackRequestRepository trackRequestRepository;
 
     @Override
-    public List<CreateTrackRequest> getTrackRequests() throws DocumentNotFoundException {
+    public List<CreateTrackRequest> getTrackRequests() {
         return trackRequestRepository.findAll();
     }
 

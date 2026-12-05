@@ -1,30 +1,33 @@
 package com.lefredy.lestounes.dtos.user;
 
 import com.lefredy.lestounes.constants.eRequestTrackType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 
 public class CreateTrackRequestDto {
-    private EnumSet<eRequestTrackType> type;
-    @Size(max=200)
+    @NotNull
+    private eRequestTrackType type;
+    @Size(max = 200)
+    @NotBlank
     private String url;
     private Boolean useMusicnn;
-    private Optional<String> setTitle = Optional.empty();
-    private Optional<List<String>> setArtists = Optional.empty();
-    private Optional<String> setAlbumArtist = Optional.empty();
-    private Optional<String> setAlbum = Optional.empty();
-    private Optional<Integer> setTrackNumber = Optional.empty();
-    private Optional<List<String>> setGenres = Optional.empty();
-    private Optional<Short> setYear = Optional.empty();
+    private String setTitle;
+    private List<String> setArtists;
+    private String setAlbumArtist;
+    private String setAlbum;
+    private Integer setTrackNumber;
+    private List<String> setGenres;
+    private Short setYear;
 
-    public EnumSet<eRequestTrackType> getType() {
+    public eRequestTrackType getType() {
         return type;
     }
 
-    public void setType(EnumSet<eRequestTrackType> type) {
+    public void setType(eRequestTrackType type) {
         this.type = type;
     }
 
@@ -45,58 +48,58 @@ public class CreateTrackRequestDto {
     }
 
     public Optional<String> getSetTitle() {
-        return setTitle;
+        return Optional.ofNullable(setTitle);
     }
 
-    public void setSetTitle(Optional<String> setTitle) {
+    public void setSetTitle(String setTitle) {
         this.setTitle = setTitle;
     }
 
     public Optional<List<String>> getSetArtists() {
-        return setArtists;
+        return Optional.ofNullable(setArtists);
     }
 
-    public void setSetArtists(Optional<List<String>> setArtists) {
+    public void setSetArtists(List<String> setArtists) {
         this.setArtists = setArtists;
     }
 
     public Optional<String> getSetAlbumArtist() {
-        return setAlbumArtist;
+        return Optional.ofNullable(setAlbumArtist);
     }
 
-    public void setSetAlbumArtist(Optional<String> setAlbumArtist) {
+    public void setSetAlbumArtist(String setAlbumArtist) {
         this.setAlbumArtist = setAlbumArtist;
     }
 
     public Optional<String> getSetAlbum() {
-        return setAlbum;
+        return Optional.ofNullable(setAlbum);
     }
 
-    public void setSetAlbum(Optional<String> setAlbum) {
+    public void setSetAlbum(String setAlbum) {
         this.setAlbum = setAlbum;
     }
 
     public Optional<Integer> getSetTrackNumber() {
-        return setTrackNumber;
+        return Optional.ofNullable(setTrackNumber);
     }
 
-    public void setSetTrackNumber(Optional<Integer> setTrackNumber) {
+    public void setSetTrackNumber(Integer setTrackNumber) {
         this.setTrackNumber = setTrackNumber;
     }
 
     public Optional<List<String>> getSetGenres() {
-        return setGenres;
+        return Optional.ofNullable(setGenres);
     }
 
-    public void setSetGenres(Optional<List<String>> setGenres) {
+    public void setSetGenres(List<String> setGenres) {
         this.setGenres = setGenres;
     }
 
     public Optional<Short> getSetYear() {
-        return setYear;
+        return Optional.ofNullable(setYear);
     }
 
-    public void setSetYear(Optional<Short> setYear) {
+    public void setSetYear(Short setYear) {
         this.setYear = setYear;
     }
 }
