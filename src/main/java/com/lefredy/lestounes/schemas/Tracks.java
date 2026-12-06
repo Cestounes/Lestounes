@@ -13,8 +13,8 @@ import java.util.UUID;
 public class Tracks {
     @Id
     private UUID id;
-    private String path;
     @Indexed(unique = true)
+    private String path;
     private String title;
     private Long length;
     private List<String> artists;
