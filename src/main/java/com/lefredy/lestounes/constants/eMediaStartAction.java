@@ -5,5 +5,6 @@ public enum eMediaStartAction {
     FOLLOW,
     SKIP,
     PREV,
-    SEEK
+    SEEKFORWARD,
+    SEEKBACKWARD
 }
