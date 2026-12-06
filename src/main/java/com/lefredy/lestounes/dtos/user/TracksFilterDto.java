@@ -1,37 +1,29 @@
 package com.lefredy.lestounes.dtos.user;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
 public class TracksFilterDto {
-    @Size(min=3,max=100)
-    @NotNull
-    @NotBlank
+    @Size(max=100)
     String genre;
-    @Size(min=3,max=150)
-    @NotNull
-    @NotBlank
+    @Size(max=150)
     String title;
-    @Size(min=3, max=100)
-    @NotNull
-    @NotBlank
+    @Size(max=100)
     String album;
-    @Size(min=3, max=200)
-    @NotNull
-    @NotBlank
+    @Size(max=200)
     String artists;
-    @Size(min=3, max=200)
-    @NotNull
-    @NotBlank
+    @Size(max=200)
     String albumArtist;
+    @Min(0)
     Integer page = 0;
     @Max(1000)
+    @Min(1)
     Integer pageNbLimit = 100;
     Date updatedAt;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    Date updatedSince;
 
     public String getGenre() {
         return genre;
@@ -97,4 +89,11 @@ public class TracksFilterDto {
         return updatedAt;
     }
 
+    public Date getUpdatedSince() {
+        return updatedSince;
+    }
+
+    public void setUpdatedSince(Date updatedSince) {
+        this.updatedSince = updatedSince;
+    }
 }

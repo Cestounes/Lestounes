@@ -4,6 +4,7 @@ import com.lefredy.lestounes.dtos.user.TracksDto;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 import java.util.List;
@@ -28,6 +29,8 @@ public class Tracks {
     private String comment;
     private Date updatedAt;
     private Boolean deleted;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    private Date updatedSince;
 
     public Tracks(TracksDto tracksDto) {
         this.id = UUID.randomUUID();
@@ -169,5 +172,13 @@ public class Tracks {
 
     public void setDeleted(Boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public Date getUpdatedSince() {
+        return updatedSince;
+    }
+
+    public void setUpdatedSince(Date updatedSince) {
+        this.updatedSince = updatedSince;
     }
 }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 import java.util.List;
@@ -18,6 +19,8 @@ public class Playlists {
     private List<UUID> tracks;
     private Date updatedAt;
     private Boolean deleted;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    private Date updatedSince;
 
     public Playlists(PlaylistsDto playlistsDto) {
         this.id = UUID.randomUUID();
@@ -77,6 +80,14 @@ public class Playlists {
 
     public void setDeleted(Boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public Date getUpdatedSince() {
+        return updatedSince;
+    }
+
+    public void setUpdatedSince(Date updatedSince) {
+        this.updatedSince = updatedSince;
     }
 }
 

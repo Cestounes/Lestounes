@@ -7,6 +7,7 @@ import com.lefredy.lestounes.schemas.Tracks;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -98,5 +99,17 @@ public class TracksServiceImplTests {
 
         assertEquals(1, result.size());
         verify(mongoTemplate).find(any(Query.class), eq(Tracks.class));
+    }
+    @Test
+    void getTracksFiltered_withUpdatedSince_addsTheCriteria() {
+        TracksFilterDto dto = new TracksFilterDto();
+        dto.setUpdatedSince(new Date(0));
+        when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of());
+
+        tracksServiceImpl.getTracksFiltered(dto);
+
+        ArgumentCaptor<Query> captor = ArgumentCaptor.forClass(Query.class);
+        verify(mongoTemplate).find(captor.capture(), eq(Tracks.class));
+        assertTrue(captor.getValue().getQueryObject().containsKey("updatedAt"));
     }
 }

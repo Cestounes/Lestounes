@@ -39,6 +39,7 @@ public class TracksDto {
     Integer discNumber;
     @NotNull
     String comment;
+    Date updatedSince;
 
     public String getPath() {
         return path;
@@ -136,4 +137,11 @@ public class TracksDto {
         this.comment = comment;
     }
 
+    public Date getUpdatedSince() {
+        return updatedSince;
+    }
+
+    public void setUpdatedSince(Date updatedSince) {
+        this.updatedSince = updatedSince;
+    }
 }
