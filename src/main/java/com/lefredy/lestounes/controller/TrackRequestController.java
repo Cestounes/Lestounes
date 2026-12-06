@@ -2,8 +2,8 @@ package com.lefredy.lestounes.controller;
 
 import com.lefredy.lestounes.dtos.user.CreateTrackRequestDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
-import com.lefredy.lestounes.schemas.CreateTrackRequest;
-import com.lefredy.lestounes.service.CreateTrackRequestService;
+import com.lefredy.lestounes.schemas.TrackRequest;
+import com.lefredy.lestounes.service.TrackRequestService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,23 +15,23 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping(value = "/api/v{version}/library/trackrequest",version = "1")
-public class CreateTrackRequestController {
+public class TrackRequestController {
 
     @Autowired
-    private CreateTrackRequestService createTrackRequestService;
+    private TrackRequestService createTrackRequestService;
 
     @GetMapping("")
-    public ResponseEntity<List<CreateTrackRequest>> getCreateTrackRequest() {
+    public ResponseEntity<List<TrackRequest>> getCreateTrackRequest() {
         return ResponseEntity.ok(createTrackRequestService.getTrackRequests());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CreateTrackRequest> getCreateTrackRequestById(@PathVariable UUID id) throws DocumentNotFoundException {
+    public ResponseEntity<TrackRequest> getCreateTrackRequestById(@PathVariable UUID id) throws DocumentNotFoundException {
         return ResponseEntity.ok(createTrackRequestService.getTrackRequestsById(id));
     }
 
     @PostMapping("")
-    public ResponseEntity<CreateTrackRequest> postCreateTrackRequest(@Valid @RequestBody CreateTrackRequestDto createTrackRequestDto) {
+    public ResponseEntity<TrackRequest> postCreateTrackRequest(@Valid @RequestBody CreateTrackRequestDto createTrackRequestDto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(createTrackRequestService.createTrackRequest(createTrackRequestDto));
     }

@@ -4,8 +4,8 @@ import com.lefredy.lestounes.config.WebConfiguration;
 import com.lefredy.lestounes.constants.eRequestTrackType;
 import com.lefredy.lestounes.dtos.user.CreateTrackRequestDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
-import com.lefredy.lestounes.schemas.CreateTrackRequest;
-import com.lefredy.lestounes.service.CreateTrackRequestService;
+import com.lefredy.lestounes.schemas.TrackRequest;
+import com.lefredy.lestounes.service.TrackRequestService;
 import com.lefredy.lestounes.service.UserService;
 import com.lefredy.lestounes.utils.JwtUtil;
 import org.junit.jupiter.api.Test;
@@ -29,9 +29,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(CreateTrackRequestController.class)
+@WebMvcTest(TrackRequestController.class)
 @Import(WebConfiguration.class)
-public class CreateTrackRequestControllerTests {
+public class TrackRequestControllerTests {
 
     private static final String URL = "/api/v1/library/trackrequest";
 
@@ -39,7 +39,7 @@ public class CreateTrackRequestControllerTests {
     MockMvc mockMvc;
 
     @MockitoBean
-    CreateTrackRequestService createTrackRequestService;
+    TrackRequestService createTrackRequestService;
 
     @MockitoBean
     UserService userService;
@@ -47,13 +47,13 @@ public class CreateTrackRequestControllerTests {
     @MockitoBean
     JwtUtil jwtUtil;
 
-    private CreateTrackRequest trackRequest(String url) {
+    private TrackRequest trackRequest(String url) {
         CreateTrackRequestDto dto = new CreateTrackRequestDto();
         dto.setType(eRequestTrackType.SINGLE);
         dto.setUrl(url);
         dto.setUseMusicnn(true);
-        dto.setSetTitle("Come Together");
-        return new CreateTrackRequest(dto);
+        dto.setSetTitle("Come roach");
+        return new TrackRequest(dto);
     }
 
     @Test
@@ -81,7 +81,7 @@ public class CreateTrackRequestControllerTests {
 
     @Test
     void getTrackRequestById_returns200AndOneTrackRequest() throws Exception {
-        CreateTrackRequest trackRequest = trackRequest("https://example.com/a");
+        TrackRequest trackRequest = trackRequest("https://example.com/a");
         when(createTrackRequestService.getTrackRequestsById(trackRequest.getId())).thenReturn(trackRequest);
 
         mockMvc.perform(get(URL + "/" + trackRequest.getId()))
@@ -89,7 +89,7 @@ public class CreateTrackRequestControllerTests {
                 .andExpect(jsonPath("$.id").value(trackRequest.getId().toString()))
                 .andExpect(jsonPath("$.url").value("https://example.com/a"))
                 .andExpect(jsonPath("$.useMusicnn").value(true))
-                .andExpect(jsonPath("$.setTitle").value("Come Together"));
+                .andExpect(jsonPath("$.setTitle").value("Come roach"));
 
         verify(createTrackRequestService).getTrackRequestsById(trackRequest.getId());
     }
@@ -113,7 +113,7 @@ public class CreateTrackRequestControllerTests {
 
     @Test
     void postTrackRequest_returns201AndTheCreatedTrackRequest() throws Exception {
-        CreateTrackRequest created = trackRequest("https://example.com/a");
+        TrackRequest created = trackRequest("https://example.com/a");
         when(createTrackRequestService.createTrackRequest(any(CreateTrackRequestDto.class))).thenReturn(created);
 
         mockMvc.perform(post(URL)
@@ -123,7 +123,7 @@ public class CreateTrackRequestControllerTests {
                                     "type": "SINGLE",
                                     "url": "https://example.com/a",
                                     "useMusicnn": true,
-                                    "setTitle": "Come Together"
+                                    "setTitle": "Come roach"
                                 }
                                 """))
                 .andExpect(status().isCreated())
@@ -143,7 +143,7 @@ public class CreateTrackRequestControllerTests {
                                     "type": "PLAYLIST",
                                     "url": "https://example.com/a",
                                     "useMusicnn": false,
-                                    "setTitle": "Come Together",
+                                    "setTitle": "Come roach",
                                     "setArtists": ["Artist A", "Artist B"],
                                     "setTrackNumber": 7,
                                     "setYear": 1969
@@ -158,7 +158,7 @@ public class CreateTrackRequestControllerTests {
         assertEquals(eRequestTrackType.PLAYLIST, sent.getType());
         assertEquals("https://example.com/a", sent.getUrl());
         assertEquals(false, sent.getUseMusicnn());
-        assertEquals(Optional.of("Come Together"), sent.getSetTitle());
+        assertEquals(Optional.of("Come roach"), sent.getSetTitle());
         assertEquals(Optional.of(List.of("Artist A", "Artist B")), sent.getSetArtists());
         assertEquals(Optional.of(7), sent.getSetTrackNumber());
         assertEquals(Optional.of((short) 1969), sent.getSetYear());

@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CreateTrackRequestTests {
+public class TrackRequestTests {
 
     @Test
     void constructor_copiesEveryFieldFromTheDto() {
@@ -20,12 +20,13 @@ public class CreateTrackRequestTests {
         dto.setSetTitle("Come Together");
         dto.setSetArtists(List.of("Artist A", "Artist B"));
         dto.setSetAlbumArtist("Album Artist");
+        dto.setSetDiscNumber(10);
         dto.setSetAlbum("Album Name");
         dto.setSetTrackNumber(7);
         dto.setSetGenres(List.of("Rock", "Pop"));
         dto.setSetYear((short) 1969);
 
-        CreateTrackRequest trackRequest = new CreateTrackRequest(dto);
+        TrackRequest trackRequest = new TrackRequest(dto);
 
         assertNotNull(trackRequest.getId());
         assertEquals(eRequestTrackType.ALBUM, trackRequest.getType());
@@ -34,6 +35,7 @@ public class CreateTrackRequestTests {
         assertEquals(Optional.of("Come Together"), trackRequest.getSetTitle());
         assertEquals(Optional.of(List.of("Artist A", "Artist B")), trackRequest.getSetArtists());
         assertEquals(Optional.of("Album Artist"), trackRequest.getSetAlbumArtist());
+        assertEquals(Optional.of(10), trackRequest.getSetDiscNumber());
         assertEquals(Optional.of("Album Name"), trackRequest.getSetAlbum());
         assertEquals(Optional.of(7), trackRequest.getSetTrackNumber());
         assertEquals(Optional.of(List.of("Rock", "Pop")), trackRequest.getSetGenres());
@@ -42,7 +44,7 @@ public class CreateTrackRequestTests {
 
     @Test
     void constructor_leavesEveryFieldEmpty() {
-        CreateTrackRequest trackRequest = new CreateTrackRequest();
+        TrackRequest trackRequest = new TrackRequest();
 
         assertNull(trackRequest.getId());
         assertNull(trackRequest.getUrl());
@@ -50,6 +52,7 @@ public class CreateTrackRequestTests {
         assertEquals(false, trackRequest.getUseMusicnn());
         assertEquals(Optional.empty(), trackRequest.getSetAlbum());
         assertEquals(Optional.empty(), trackRequest.getSetAlbumArtist());
+        assertEquals(Optional.empty(), trackRequest.getSetDiscNumber());
         assertEquals(Optional.empty(), trackRequest.getSetTrackNumber());
         assertEquals(Optional.empty(), trackRequest.getSetYear());
         assertEquals(Optional.empty(), trackRequest.getSetGenres());
@@ -63,6 +66,6 @@ public class CreateTrackRequestTests {
         dto.setType(eRequestTrackType.SINGLE);
         dto.setUrl("https://example.com/a");
 
-        assertEquals(false, new CreateTrackRequest(dto).getUseMusicnn());
+        assertEquals(false, new TrackRequest(dto).getUseMusicnn());
     }
 }

@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Document
-public class CreateTrackRequest {
+public class TrackRequest {
     @Id
     private UUID id;
     private eRequestTrackType type;
@@ -20,14 +20,15 @@ public class CreateTrackRequest {
     private List<String> setArtists;
     private String setAlbumArtist;
     private String setAlbum;
+    private Integer setDiscNumber;
     private Integer setTrackNumber;
     private List<String> setGenres;
     private Short setYear;
 
-    public CreateTrackRequest() {
+    public TrackRequest() {
     }
 
-    public CreateTrackRequest(CreateTrackRequestDto dto) {
+    public TrackRequest(CreateTrackRequestDto dto) {
         this.id = UUID.randomUUID();
         this.type = dto.getType();
         this.url = dto.getUrl();
@@ -35,6 +36,7 @@ public class CreateTrackRequest {
         this.setTitle = dto.getSetTitle().orElse(null);
         this.setArtists = dto.getSetArtists().orElse(null);
         this.setAlbumArtist = dto.getSetAlbumArtist().orElse(null);
+        this.setDiscNumber = dto.getSetDiscNumber().orElse(null);
         this.setAlbum = dto.getSetAlbum().orElse(null);
         this.setTrackNumber = dto.getSetTrackNumber().orElse(null);
         this.setGenres = dto.getSetGenres().orElse(null);
@@ -95,6 +97,14 @@ public class CreateTrackRequest {
     }
     public void setSetAlbum(String setAlbum) {
         this.setAlbum = setAlbum;
+    }
+
+    public Optional<Integer> getSetDiscNumber() {
+        return Optional.ofNullable(setDiscNumber);
+    }
+
+    public void setSetDiscNumber(Integer setDiscNumber) {
+        this.setDiscNumber = setDiscNumber;
     }
 
     public Optional<Integer> getSetTrackNumber() {

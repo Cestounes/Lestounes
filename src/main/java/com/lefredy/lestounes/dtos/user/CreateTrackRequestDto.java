@@ -1,9 +1,7 @@
 package com.lefredy.lestounes.dtos.user;
 
 import com.lefredy.lestounes.constants.eRequestTrackType;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,12 +13,24 @@ public class CreateTrackRequestDto {
     @NotBlank
     private String url;
     private Boolean useMusicnn;
+    @Size(max = 200)
     private String setTitle;
-    private List<String> setArtists;
+    @Size(max = 20)
+    private List<@NotBlank @Size(max = 100) String> setArtists;
+    @Size(max = 100)
     private String setAlbumArtist;
+    @Size(max = 200)
     private String setAlbum;
+    @Min(0)
+    @Max(999)
     private Integer setTrackNumber;
-    private List<String> setGenres;
+    @Size(max = 10)
+    private List< @NotBlank @Size(max = 50) String> setGenres;
+    @Min(0)
+    @Max(99)
+    private Integer setDiscNumber;
+    @Min(1000)
+    @Max(2100)
     private Short setYear;
 
     public eRequestTrackType getType() {
@@ -93,6 +103,14 @@ public class CreateTrackRequestDto {
 
     public void setSetGenres(List<String> setGenres) {
         this.setGenres = setGenres;
+    }
+
+    public Optional<Integer> getSetDiscNumber() {
+        return Optional.ofNullable(setDiscNumber);
+    }
+
+    public void setSetDiscNumber(Integer setDiscNumber) {
+        this.setDiscNumber = setDiscNumber;
     }
 
     public Optional<Short> getSetYear() {
