@@ -1,18 +1,24 @@
 package com.lefredy.lestounes.service.impl;
 
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
+import com.lefredy.lestounes.dtos.user.PlaylistsFilterDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
 import com.lefredy.lestounes.repository.PlaylistsRepository;
 import com.lefredy.lestounes.schemas.Playlists;
 import com.lefredy.lestounes.service.PlaylistsService;
 import com.lefredy.lestounes.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 @Service
 public class PlaylistsServiceImpl implements PlaylistsService {
@@ -21,6 +27,9 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     private PlaylistsRepository playlistsRepository;
     @Autowired
     private UserService userService;
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
 
     @Override
     public List<Playlists> getPlaylist() throws DocumentNotFoundException {
@@ -75,6 +84,24 @@ public class PlaylistsServiceImpl implements PlaylistsService {
         playlist.setTracks(playlistsDto.getTracks());
         playlist.setUpdatedAt(new Date());
         return playlistsRepository.save(playlist);
+    }
+
+    @Override
+    public List<Playlists> getPlaylistsFiltered(PlaylistsFilterDto playlistsFilterDto) {
+        Query query = new Query();
+
+        if (playlistsFilterDto.getName() != null && !playlistsFilterDto.getName().isBlank()) {
+            query.addCriteria(Criteria.where("name").regex(Pattern.quote(playlistsFilterDto.getName()), "i"));
+        }
+        if (playlistsFilterDto.getTracks() != null && !playlistsFilterDto.getTracks().isEmpty()) {
+            query.addCriteria(Criteria.where("tracks").all(playlistsFilterDto.getTracks()));
+        }
+        if (playlistsFilterDto.getUpdatedSince() != null) {
+            query.addCriteria(Criteria.where("updatedAt").gte(playlistsFilterDto.getUpdatedSince()));
+        }
+
+        query.with(Sort.by("name"));
+        return mongoTemplate.find(query, Playlists.class);
     }
 
 }

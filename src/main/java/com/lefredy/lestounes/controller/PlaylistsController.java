@@ -1,6 +1,7 @@
 package com.lefredy.lestounes.controller;
 
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
+import com.lefredy.lestounes.dtos.user.PlaylistsFilterDto;
 import com.lefredy.lestounes.dtos.user.PlaylistsResponseDto;
 import com.lefredy.lestounes.service.PlaylistsService;
 import jakarta.validation.Valid;
@@ -20,9 +21,13 @@ public class PlaylistsController {
     @Autowired
     private PlaylistsService playlistsService;
 
-    @GetMapping("")
+    @GetMapping("/all")
     public ResponseEntity<List<PlaylistsResponseDto>> getPlaylist() {
         return ResponseEntity.ok(playlistsService.getPlaylist().stream().map(PlaylistsResponseDto::new).toList());
+    }
+    @GetMapping("")
+    public ResponseEntity<List<PlaylistsResponseDto>> getPlaylistFilter(@Valid @ModelAttribute PlaylistsFilterDto playlistsFilterDto) {
+        return ResponseEntity.ok(playlistsService.getPlaylistsFiltered(playlistsFilterDto).stream().map(PlaylistsResponseDto::new).toList());
     }
 
     @GetMapping("/{id}")

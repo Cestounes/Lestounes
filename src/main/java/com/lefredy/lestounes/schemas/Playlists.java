@@ -1,10 +1,8 @@
 package com.lefredy.lestounes.schemas;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 import java.util.List;
@@ -78,7 +76,6 @@ public class Playlists {
     public void setDeleted(Boolean deleted) {
         this.deleted = deleted;
     }
-
 }
 
 

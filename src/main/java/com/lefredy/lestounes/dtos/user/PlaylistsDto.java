@@ -1,9 +1,6 @@
 package com.lefredy.lestounes.dtos.user;
 
 import jakarta.validation.constraints.NotNull;
-import org.springframework.format.annotation.DateTimeFormat;
-
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 

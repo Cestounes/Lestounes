@@ -2,6 +2,7 @@ package com.lefredy.lestounes.controller;
 
 import com.lefredy.lestounes.config.WebConfiguration;
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
+import com.lefredy.lestounes.dtos.user.PlaylistsFilterDto;
 import com.lefredy.lestounes.repository.MongoUserRepository;
 import com.lefredy.lestounes.schemas.Playlists;
 import com.lefredy.lestounes.schemas.User;
@@ -86,13 +87,14 @@ public class PlaylistsControllerTest {
 
     @Test
     void getPlaylist_returns200AndAllPlaylists() throws Exception {
-        when(playlistsService.getPlaylist()).thenReturn(List.of(playlist("Glad"), playlist("Roach")));
+        when(playlistsService.getPlaylistsFiltered(any(PlaylistsFilterDto.class)))
+                .thenReturn(List.of(playlist("Glad"), playlist("Roach")));
 
-        mockMvc.perform(get(URL).header("Authorization",AUTH))
+        mockMvc.perform(get(URL).header("Authorization", AUTH))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2));
 
-        verify(playlistsService).getPlaylist();
+        verify(playlistsService).getPlaylistsFiltered(any(PlaylistsFilterDto.class));
     }
 
     @Test
@@ -205,5 +207,12 @@ public class PlaylistsControllerTest {
                 .andExpect(jsonPath("$.name").value("New name"));
 
         verify(playlistsService).adminUpdatePlaylistsById(eq(playlist.getId()), any(PlaylistsDto.class));
+    }
+    @Test
+    void getPlaylist_returns400WhenUpdatedSinceHasNoTime() throws Exception {
+        mockMvc.perform(get(URL).header("Authorization", AUTH).param("updatedSince", "2026-11-27"))
+                .andExpect(status().isBadRequest());
+
+        verify(playlistsService, never()).getPlaylistsFiltered(any());
     }
 }
