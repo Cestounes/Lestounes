@@ -13,9 +13,6 @@ public class PlaylistsDto {
     private String name;
     @NotNull
     private List<UUID> tracks;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    Date updatedSince;
-
     public String getName() {
         return name;
     }
@@ -32,11 +29,4 @@ public class PlaylistsDto {
         this.tracks = tracks;
     }
 
-    public Date getUpdatedSince() {
-        return updatedSince;
-    }
-
-    public void setUpdatedSince(Date updatedSince) {
-        this.updatedSince = updatedSince;
-    }
 }

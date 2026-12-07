@@ -19,9 +19,6 @@ public class Playlists {
     private List<UUID> tracks;
     private Date updatedAt;
     private Boolean deleted;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    private Date updatedSince;
-
     public Playlists(PlaylistsDto playlistsDto) {
         this.id = UUID.randomUUID();
         this.name = playlistsDto.getName();
@@ -82,13 +79,6 @@ public class Playlists {
         this.deleted = deleted;
     }
 
-    public Date getUpdatedSince() {
-        return updatedSince;
-    }
-
-    public void setUpdatedSince(Date updatedSince) {
-        this.updatedSince = updatedSince;
-    }
 }
 
 
