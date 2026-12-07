@@ -1,6 +1,7 @@
 package com.lefredy.lestounes.service.impl;
 
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
+import com.lefredy.lestounes.dtos.user.PlaylistsFilterDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
 import com.lefredy.lestounes.repository.PlaylistsRepository;
 import com.lefredy.lestounes.schemas.Playlists;
@@ -11,6 +12,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.security.access.AccessDeniedException;
 
 import java.util.List;
@@ -28,6 +31,8 @@ public class PlaylistsServiceImplTests {
     private PlaylistsServiceImpl playlistsService;
     @Mock
     private UserService userService;
+    @Mock
+    private MongoTemplate mongoTemplate;
 
     private PlaylistsDto dto(String name, List<UUID> tracks) {
         PlaylistsDto dto = new PlaylistsDto();
@@ -152,6 +157,13 @@ public class PlaylistsServiceImplTests {
 
         assertThrows(DocumentNotFoundException.class, () -> playlistsService.adminDeletePlaylistsById(id));
         verify(playlistsRepository, never()).deleteById(any());
+    }
+    @Test
+    void getPlaylistsFiltered_returnsThePlaylistsFoundByMongo() {
+        Playlists playlist = new Playlists(dto("Glad", List.of()));
+        when(mongoTemplate.find(any(Query.class), eq(Playlists.class))).thenReturn(List.of(playlist));
+
+        assertEquals(List.of(playlist), playlistsService.getPlaylistsFiltered(new PlaylistsFilterDto()));
     }
 
 }

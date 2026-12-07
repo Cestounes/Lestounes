@@ -1,6 +1,5 @@
 package com.lefredy.lestounes.schemas;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -18,7 +17,6 @@ public class Playlists {
     private List<UUID> tracks;
     private Date updatedAt;
     private Boolean deleted;
-
     public Playlists(PlaylistsDto playlistsDto) {
         this.id = UUID.randomUUID();
         this.name = playlistsDto.getName();
