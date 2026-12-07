@@ -21,10 +21,6 @@ public class PlaylistsController {
     @Autowired
     private PlaylistsService playlistsService;
 
-    @GetMapping("/all")
-    public ResponseEntity<List<PlaylistsResponseDto>> getPlaylist() {
-        return ResponseEntity.ok(playlistsService.getPlaylist().stream().map(PlaylistsResponseDto::new).toList());
-    }
     @GetMapping("")
     public ResponseEntity<List<PlaylistsResponseDto>> getPlaylistFilter(@Valid @ModelAttribute PlaylistsFilterDto playlistsFilterDto) {
         return ResponseEntity.ok(playlistsService.getPlaylistsFiltered(playlistsFilterDto).stream().map(PlaylistsResponseDto::new).toList());

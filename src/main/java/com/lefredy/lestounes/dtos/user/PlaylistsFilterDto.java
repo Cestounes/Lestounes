@@ -1,6 +1,5 @@
 package com.lefredy.lestounes.dtos.user;
 
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 
