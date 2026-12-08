@@ -1,0 +1,2165 @@
+{
+  "info": {
+    "_postman_id": "0165c5ab-1031-425d-b21c-8f658bcb98f3",
+    "name": "Lestounes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53824828"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "v1",
+          "item": [
+            {
+              "name": "users",
+              "item": [
+                {
+                  "name": "auth",
+                  "item": [
+                    {
+                      "name": "public",
+                      "item": [
+                        {
+                          "name": "sign-up",
+                          "item": [
+                            {
+                              "name": "sign Up",
+                              "request": {
+                                "auth": {
+                                  "type": "noauth"
+                                },
+                                "method": "POST",
+                                "header": [
+                                  {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                  }
+                                ],
+                                "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\"\n}",
+                                  "options": {
+                                    "raw": {
+                                      "language": "json"
+                                    }
+                                  }
+                                },
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/users/auth/public/sign-up",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "users",
+                                    "auth",
+                                    "public",
+                                    "sign-up"
+                                  ]
+                                }
+                              },
+                              "response": [
+                                {
+                                  "name": "OK",
+                                  "originalRequest": {
+                                    "method": "POST",
+                                    "header": [
+                                      {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                      },
+                                      {
+                                        "description": "Added as a part of security scheme: bearer",
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                      }
+                                    ],
+                                    "body": {
+                                      "mode": "raw",
+                                      "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\"\n}",
+                                      "options": {
+                                        "raw": {
+                                          "headerFamily": "json",
+                                          "language": "json"
+                                        }
+                                      }
+                                    },
+                                    "url": {
+                                      "raw": "{{baseUrl}}/api/v1/users/auth/public/sign-up",
+                                      "host": [
+                                        "{{baseUrl}}"
+                                      ],
+                                      "path": [
+                                        "api",
+                                        "v1",
+                                        "users",
+                                        "auth",
+                                        "public",
+                                        "sign-up"
+                                      ]
+                                    }
+                                  },
+                                  "status": "OK",
+                                  "code": 200,
+                                  "_postman_previewlanguage": "text",
+                                  "header": [],
+                                  "cookie": [],
+                                  "body": null
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "login",
+                          "item": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "grant",
+                      "item": [
+                        {
+                          "name": "{id}",
+                          "item": [
+                            {
+                              "name": "grant One",
+                              "request": {
+                                "method": "PATCH",
+                                "header": [],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/users/auth/grant/:id",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "users",
+                                    "auth",
+                                    "grant",
+                                    ":id"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "id",
+                                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "response": [
+                                {
+                                  "name": "OK",
+                                  "originalRequest": {
+                                    "method": "PATCH",
+                                    "header": [
+                                      {
+                                        "description": "Added as a part of security scheme: bearer",
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                      }
+                                    ],
+                                    "url": {
+                                      "raw": "{{baseUrl}}/api/v1/users/auth/grant/:id",
+                                      "host": [
+                                        "{{baseUrl}}"
+                                      ],
+                                      "path": [
+                                        "api",
+                                        "v1",
+                                        "users",
+                                        "auth",
+                                        "grant",
+                                        ":id"
+                                      ],
+                                      "variable": [
+                                        {
+                                          "key": "id",
+                                          "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "status": "OK",
+                                  "code": 200,
+                                  "_postman_previewlanguage": "text",
+                                  "header": [],
+                                  "cookie": [],
+                                  "body": null
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "refresh-login",
+                      "item": []
+                    }
+                  ]
+                },
+                {
+                  "name": "{id}",
+                  "item": [
+                    {
+                      "name": "get One",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/users/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "users",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/users/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "users",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "get All",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/v1/users",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "users"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/users",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "users"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  \"\",\n  \"\"\n]"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "metrics",
+              "item": [
+                {
+                  "name": "PlaySession",
+                  "item": [
+                    {
+                      "name": "create Play Session Metric",
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"endMs\": 8973,\n  \"startAction\": \"PREV\",\n  \"startMs\": 5336,\n  \"stopAction\": \"STOP\",\n  \"timeStamp\": \"1981-04-16T12:33:35.554Z\",\n  \"trackId\": \"44272186-9d3a-8bf0-3fa4-2854ff1e4487\",\n  \"trackTitle\": \"string\",\n  \"userId\": \"8fc5c189-5298-d4f7-c853-3ba0c7a0a007\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/metrics/PlaySession",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "metrics",
+                            "PlaySession"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"endMs\": 8973,\n  \"startAction\": \"PREV\",\n  \"startMs\": 5336,\n  \"stopAction\": \"STOP\",\n  \"timeStamp\": \"1981-04-16T12:33:35.554Z\",\n  \"trackId\": \"44272186-9d3a-8bf0-3fa4-2854ff1e4487\",\n  \"trackTitle\": \"string\",\n  \"userId\": \"8fc5c189-5298-d4f7-c853-3ba0c7a0a007\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/metrics/PlaySession",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "metrics",
+                                "PlaySession"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "library",
+              "item": [
+                {
+                  "name": "trackrequest",
+                  "item": [
+                    {
+                      "name": "{id}",
+                      "item": [
+                        {
+                          "name": "get Create Track Request By Id",
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/library/trackrequest/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "library",
+                                "trackrequest",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                }
+                              ]
+                            }
+                          },
+                          "response": [
+                            {
+                              "name": "OK",
+                              "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                  {
+                                    "key": "Accept",
+                                    "value": "*/*"
+                                  },
+                                  {
+                                    "description": "Added as a part of security scheme: bearer",
+                                    "key": "Authorization",
+                                    "value": "Bearer <token>"
+                                  }
+                                ],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/library/trackrequest/:id",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "library",
+                                    "trackrequest",
+                                    ":id"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "id",
+                                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "status": "OK",
+                              "code": 200,
+                              "_postman_previewlanguage": "text",
+                              "header": [
+                                {
+                                  "key": "Content-Type",
+                                  "value": "*/*"
+                                }
+                              ],
+                              "cookie": [],
+                              "body": "{\n  \"id\": \"6d649eed-384b-4e57-ea2a-148b54f3cfd7\",\n  \"type\": \"SINGLE\",\n  \"url\": \"string\",\n  \"useMusicnn\": true,\n  \"setTitle\": \"string\",\n  \"setArtists\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setAlbumArtist\": \"string\",\n  \"setAlbum\": \"string\",\n  \"setDiscNumber\": 7846,\n  \"setTrackNumber\": 3005,\n  \"setGenres\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setYear\": 6813\n}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "get Create Track Request",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/library/trackrequest",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "library",
+                            "trackrequest"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/library/trackrequest",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "library",
+                                "trackrequest"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": \"9cb0985e-3e9a-a9f9-c899-5269eed24704\",\n    \"type\": \"PLAYLIST\",\n    \"url\": \"string\",\n    \"useMusicnn\": true,\n    \"setTitle\": \"string\",\n    \"setArtists\": [\n      \"string\",\n      \"string\"\n    ],\n    \"setAlbumArtist\": \"string\",\n    \"setAlbum\": \"string\",\n    \"setDiscNumber\": 3263,\n    \"setTrackNumber\": 4012,\n    \"setGenres\": [\n      \"string\",\n      \"string\"\n    ],\n    \"setYear\": 2290\n  },\n  {\n    \"id\": \"207900f2-ef1d-1c74-f07c-a9e9b0840d07\",\n    \"type\": \"ALBUM\",\n    \"url\": \"string\",\n    \"useMusicnn\": true,\n    \"setTitle\": \"string\",\n    \"setArtists\": [\n      \"string\",\n      \"string\"\n    ],\n    \"setAlbumArtist\": \"string\",\n    \"setAlbum\": \"string\",\n    \"setDiscNumber\": 5625,\n    \"setTrackNumber\": 7480,\n    \"setGenres\": [\n      \"string\",\n      \"string\"\n    ],\n    \"setYear\": 8916\n  }\n]"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "post Create Track Request",
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"type\": \"ALBUM\",\n  \"url\": \"string\",\n  \"useMusicnn\": true,\n  \"setTitle\": \"string\",\n  \"setArtists\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setAlbumArtist\": \"string\",\n  \"setAlbum\": \"string\",\n  \"setTrackNumber\": 271,\n  \"setGenres\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setDiscNumber\": 45,\n  \"setYear\": 1106\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/library/trackrequest",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "library",
+                            "trackrequest"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"type\": \"ALBUM\",\n  \"url\": \"string\",\n  \"useMusicnn\": true,\n  \"setTitle\": \"string\",\n  \"setArtists\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setAlbumArtist\": \"string\",\n  \"setAlbum\": \"string\",\n  \"setTrackNumber\": 271,\n  \"setGenres\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setDiscNumber\": 45,\n  \"setYear\": 1106\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/library/trackrequest",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "library",
+                                "trackrequest"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": \"6d649eed-384b-4e57-ea2a-148b54f3cfd7\",\n  \"type\": \"SINGLE\",\n  \"url\": \"string\",\n  \"useMusicnn\": true,\n  \"setTitle\": \"string\",\n  \"setArtists\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setAlbumArtist\": \"string\",\n  \"setAlbum\": \"string\",\n  \"setDiscNumber\": 7846,\n  \"setTrackNumber\": 3005,\n  \"setGenres\": [\n    \"string\",\n    \"string\"\n  ],\n  \"setYear\": 6813\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "playlist",
+                  "item": [
+                    {
+                      "name": "user",
+                      "item": [
+                        {
+                          "name": "{id}",
+                          "item": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "admin",
+                      "item": [
+                        {
+                          "name": "{id}",
+                          "item": [
+                            {
+                              "name": "admin Delete Playlist By Id",
+                              "request": {
+                                "method": "DELETE",
+                                "header": [],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/library/playlist/admin/:id",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "library",
+                                    "playlist",
+                                    "admin",
+                                    ":id"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "id",
+                                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "response": [
+                                {
+                                  "name": "OK",
+                                  "originalRequest": {
+                                    "method": "DELETE",
+                                    "header": [
+                                      {
+                                        "description": "Added as a part of security scheme: bearer",
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                      }
+                                    ],
+                                    "url": {
+                                      "raw": "{{baseUrl}}/api/v1/library/playlist/admin/:id",
+                                      "host": [
+                                        "{{baseUrl}}"
+                                      ],
+                                      "path": [
+                                        "api",
+                                        "v1",
+                                        "library",
+                                        "playlist",
+                                        "admin",
+                                        ":id"
+                                      ],
+                                      "variable": [
+                                        {
+                                          "key": "id",
+                                          "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "status": "OK",
+                                  "code": 200,
+                                  "_postman_previewlanguage": "text",
+                                  "header": [],
+                                  "cookie": [],
+                                  "body": null
+                                }
+                              ]
+                            },
+                            {
+                              "name": "admin Patch Playlist By Id",
+                              "request": {
+                                "method": "PATCH",
+                                "header": [
+                                  {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                  },
+                                  {
+                                    "key": "Accept",
+                                    "value": "*/*"
+                                  }
+                                ],
+                                "body": {
+                                  "mode": "raw",
+                                  "raw": "{\n  \"name\": \"string\",\n  \"tracks\": [\n    \"08f3d84c-0b12-2d3f-518a-90345018523b\",\n    \"10a3cd56-665a-f876-8da4-bfd2b65ecc81\"\n  ]\n}",
+                                  "options": {
+                                    "raw": {
+                                      "headerFamily": "json",
+                                      "language": "json"
+                                    }
+                                  }
+                                },
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/library/playlist/admin/:id",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "library",
+                                    "playlist",
+                                    "admin",
+                                    ":id"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "id",
+                                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "response": [
+                                {
+                                  "name": "OK",
+                                  "originalRequest": {
+                                    "method": "PATCH",
+                                    "header": [
+                                      {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                      },
+                                      {
+                                        "key": "Accept",
+                                        "value": "*/*"
+                                      },
+                                      {
+                                        "description": "Added as a part of security scheme: bearer",
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                      }
+                                    ],
+                                    "body": {
+                                      "mode": "raw",
+                                      "raw": "{\n  \"name\": \"string\",\n  \"tracks\": [\n    \"08f3d84c-0b12-2d3f-518a-90345018523b\",\n    \"10a3cd56-665a-f876-8da4-bfd2b65ecc81\"\n  ]\n}",
+                                      "options": {
+                                        "raw": {
+                                          "headerFamily": "json",
+                                          "language": "json"
+                                        }
+                                      }
+                                    },
+                                    "url": {
+                                      "raw": "{{baseUrl}}/api/v1/library/playlist/admin/:id",
+                                      "host": [
+                                        "{{baseUrl}}"
+                                      ],
+                                      "path": [
+                                        "api",
+                                        "v1",
+                                        "library",
+                                        "playlist",
+                                        "admin",
+                                        ":id"
+                                      ],
+                                      "variable": [
+                                        {
+                                          "key": "id",
+                                          "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "status": "OK",
+                                  "code": 200,
+                                  "_postman_previewlanguage": "text",
+                                  "header": [
+                                    {
+                                      "key": "Content-Type",
+                                      "value": "*/*"
+                                    }
+                                  ],
+                                  "cookie": [],
+                                  "body": "{\n  \"id\": \"eeb1afd1-074b-76d6-1c5b-e0902e4610e2\",\n  \"name\": \"string\",\n  \"userId\": \"c2b5ebf6-1359-1b01-a784-393bf2bc741c\",\n  \"tracks\": [\n    \"4032858f-b567-6a01-eaba-007c05c19da9\",\n    \"f8a8dc28-7976-ccd1-49a4-7e0d5b668c0a\"\n  ]\n}"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "{id}",
+                      "item": []
+                    },
+                    {
+                      "name": "get Playlist Filter",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/library/playlist?name=string&tracks=2d2e27cf-90b2-1dd7-17b8-672f683dfa3f,96a3b09e-351d-e1b4-620f-be328de90c2c&updatedSince=1959-08-25T11:27:04.568Z",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "library",
+                            "playlist"
+                          ],
+                          "query": [
+                            {
+                              "key": "name",
+                              "value": "string"
+                            },
+                            {
+                              "key": "tracks",
+                              "value": "2d2e27cf-90b2-1dd7-17b8-672f683dfa3f,96a3b09e-351d-e1b4-620f-be328de90c2c"
+                            },
+                            {
+                              "key": "updatedSince",
+                              "value": "1959-08-25T11:27:04.568Z"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/library/playlist?name=string&tracks=2d2e27cf-90b2-1dd7-17b8-672f683dfa3f,96a3b09e-351d-e1b4-620f-be328de90c2c&updatedSince=1959-08-25T11:27:04.568Z",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "library",
+                                "playlist"
+                              ],
+                              "query": [
+                                {
+                                  "key": "name",
+                                  "value": "string"
+                                },
+                                {
+                                  "key": "tracks",
+                                  "value": "2d2e27cf-90b2-1dd7-17b8-672f683dfa3f,96a3b09e-351d-e1b4-620f-be328de90c2c"
+                                },
+                                {
+                                  "key": "updatedSince",
+                                  "value": "1959-08-25T11:27:04.568Z"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": \"a24ff776-fd9d-c7ef-87df-53b94e50b08f\",\n    \"name\": \"string\",\n    \"userId\": \"08a3cedf-94f2-878f-7eff-bc744afde441\",\n    \"tracks\": [\n      \"90e0d2d3-f28f-34e7-8cdc-accc866b797d\",\n      \"047e73e4-10b4-ad5e-d8b1-28ea9a84b4e8\"\n    ]\n  },\n  {\n    \"id\": \"3614d127-2e2b-1eb5-4d71-789f4abcd17d\",\n    \"name\": \"string\",\n    \"userId\": \"a36407de-327d-9b88-152a-39523443edeb\",\n    \"tracks\": [\n      \"4352e9ba-cd84-7c2a-ee27-30ee39cfd04e\",\n      \"17e35497-3cc2-75e6-faeb-2d1ddd232c64\"\n    ]\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "track",
+                  "item": [
+                    {
+                      "name": "{id}",
+                      "item": [
+                        {
+                          "name": "get One 1",
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/library/track/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "library",
+                                "track",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                }
+                              ]
+                            }
+                          },
+                          "response": [
+                            {
+                              "name": "OK",
+                              "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                  {
+                                    "key": "Accept",
+                                    "value": "*/*"
+                                  },
+                                  {
+                                    "description": "Added as a part of security scheme: bearer",
+                                    "key": "Authorization",
+                                    "value": "Bearer <token>"
+                                  }
+                                ],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/library/track/:id",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "library",
+                                    "track",
+                                    ":id"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "id",
+                                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "status": "OK",
+                              "code": 200,
+                              "_postman_previewlanguage": "text",
+                              "header": [
+                                {
+                                  "key": "Content-Type",
+                                  "value": "*/*"
+                                }
+                              ],
+                              "cookie": [],
+                              "body": "{\n  \"id\": \"af674e22-a0c8-723f-9e5c-cb546aa8f454\",\n  \"path\": \"string\",\n  \"title\": \"string\",\n  \"length\": 7950,\n  \"artists\": [\n    \"string\",\n    \"string\"\n  ],\n  \"album\": \"string\",\n  \"albumArtist\": \"string\",\n  \"composer\": \"string\",\n  \"date\": \"1954-01-08T16:27:04.440Z\",\n  \"genres\": [\n    \"string\",\n    \"string\"\n  ],\n  \"trackNumber\": 4692,\n  \"discNumber\": 5841,\n  \"comment\": \"string\",\n  \"updatedAt\": \"1970-02-09T10:02:02.899Z\",\n  \"deleted\": false\n}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "file",
+                      "item": [
+                        {
+                          "name": "{id}",
+                          "item": [
+                            {
+                              "name": "get Tracks File",
+                              "request": {
+                                "method": "GET",
+                                "header": [
+                                  {
+                                    "key": "Accept",
+                                    "value": "*/*"
+                                  }
+                                ],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/v1/library/track/file/:id",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "v1",
+                                    "library",
+                                    "track",
+                                    "file",
+                                    ":id"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "id",
+                                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "response": [
+                                {
+                                  "name": "OK",
+                                  "originalRequest": {
+                                    "method": "GET",
+                                    "header": [
+                                      {
+                                        "key": "Accept",
+                                        "value": "*/*"
+                                      },
+                                      {
+                                        "description": "Added as a part of security scheme: bearer",
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                      }
+                                    ],
+                                    "url": {
+                                      "raw": "{{baseUrl}}/api/v1/library/track/file/:id",
+                                      "host": [
+                                        "{{baseUrl}}"
+                                      ],
+                                      "path": [
+                                        "api",
+                                        "v1",
+                                        "library",
+                                        "track",
+                                        "file",
+                                        ":id"
+                                      ],
+                                      "variable": [
+                                        {
+                                          "key": "id",
+                                          "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "status": "OK",
+                                  "code": 200,
+                                  "_postman_previewlanguage": "text",
+                                  "header": [
+                                    {
+                                      "key": "Content-Type",
+                                      "value": "*/*"
+                                    }
+                                  ],
+                                  "cookie": [],
+                                  "body": "string"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "get Tracks Filter",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/library/track?genre=string&title=string&album=string&artists=string&albumArtist=string&page=6123&pageNbLimit=939&updatedAt=2010-05-19T18:05:15.508Z&updatedSince=1966-07-10T02:25:21.573Z",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "library",
+                            "track"
+                          ],
+                          "query": [
+                            {
+                              "key": "genre",
+                              "value": "string"
+                            },
+                            {
+                              "key": "title",
+                              "value": "string"
+                            },
+                            {
+                              "key": "album",
+                              "value": "string"
+                            },
+                            {
+                              "key": "artists",
+                              "value": "string"
+                            },
+                            {
+                              "key": "albumArtist",
+                              "value": "string"
+                            },
+                            {
+                              "key": "page",
+                              "value": "6123"
+                            },
+                            {
+                              "key": "pageNbLimit",
+                              "value": "939"
+                            },
+                            {
+                              "key": "updatedAt",
+                              "value": "2010-05-19T18:05:15.508Z"
+                            },
+                            {
+                              "key": "updatedSince",
+                              "value": "1966-07-10T02:25:21.573Z"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/library/track?genre=string&title=string&album=string&artists=string&albumArtist=string&page=6123&pageNbLimit=939&updatedAt=2010-05-19T18:05:15.508Z&updatedSince=1966-07-10T02:25:21.573Z",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "library",
+                                "track"
+                              ],
+                              "query": [
+                                {
+                                  "key": "genre",
+                                  "value": "string"
+                                },
+                                {
+                                  "key": "title",
+                                  "value": "string"
+                                },
+                                {
+                                  "key": "album",
+                                  "value": "string"
+                                },
+                                {
+                                  "key": "artists",
+                                  "value": "string"
+                                },
+                                {
+                                  "key": "albumArtist",
+                                  "value": "string"
+                                },
+                                {
+                                  "key": "page",
+                                  "value": "6123"
+                                },
+                                {
+                                  "key": "pageNbLimit",
+                                  "value": "939"
+                                },
+                                {
+                                  "key": "updatedAt",
+                                  "value": "2010-05-19T18:05:15.508Z"
+                                },
+                                {
+                                  "key": "updatedSince",
+                                  "value": "1966-07-10T02:25:21.573Z"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": \"2f2ce6ed-0df7-7fd8-6125-885252892bb3\",\n    \"path\": \"string\",\n    \"title\": \"string\",\n    \"length\": 4489,\n    \"artists\": [\n      \"string\",\n      \"string\"\n    ],\n    \"album\": \"string\",\n    \"albumArtist\": \"string\",\n    \"composer\": \"string\",\n    \"date\": \"2019-02-07T22:35:19.516Z\",\n    \"genres\": [\n      \"string\",\n      \"string\"\n    ],\n    \"trackNumber\": 4091,\n    \"discNumber\": 5607,\n    \"comment\": \"string\",\n    \"updatedAt\": \"1964-05-01T13:50:13.860Z\",\n    \"deleted\": false\n  },\n  {\n    \"id\": \"edc2e568-23fa-73a9-28aa-2cb36e14c732\",\n    \"path\": \"string\",\n    \"title\": \"string\",\n    \"length\": 9342,\n    \"artists\": [\n      \"string\",\n      \"string\"\n    ],\n    \"album\": \"string\",\n    \"albumArtist\": \"string\",\n    \"composer\": \"string\",\n    \"date\": \"1962-04-21T01:55:55.346Z\",\n    \"genres\": [\n      \"string\",\n      \"string\"\n    ],\n    \"trackNumber\": 8946,\n    \"discNumber\": 9408,\n    \"comment\": \"string\",\n    \"updatedAt\": \"2004-01-16T16:06:33.506Z\",\n    \"deleted\": false\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "admin",
+              "item": [
+                {
+                  "name": "is Admin",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/v1/admin",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "admin"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/admin",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "admin"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "find All",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/v1",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scénarios",
+      "item": [
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login renvoie 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"bearerToken\", pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"adam\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/auth/public/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "auth",
+                "public",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/auth/public/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "auth",
+                    "public",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "string"
+            }
+          ]
+        },
+        {
+          "name": "refresh Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Refresh renvoie un nouveau token\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/auth/refresh-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "auth",
+                "refresh-login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/auth/refresh-login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "auth",
+                    "refresh-login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "string"
+            }
+          ]
+        },
+        {
+          "name": "post Playlist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playlist créée\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"playlistId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Postman {{$timestamp}}\",\n  \"tracks\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/playlist/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "playlist",
+                "user"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"tracks\": [\n    \"08f3d84c-0b12-2d3f-518a-90345018523b\",\n    \"10a3cd56-665a-f876-8da4-bfd2b65ecc81\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/library/playlist/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "library",
+                    "playlist",
+                    "user"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eeb1afd1-074b-76d6-1c5b-e0902e4610e2\",\n  \"name\": \"string\",\n  \"userId\": \"c2b5ebf6-1359-1b01-a784-393bf2bc741c\",\n  \"tracks\": [\n    \"4032858f-b567-6a01-eaba-007c05c19da9\",\n    \"f8a8dc28-7976-ccd1-49a4-7e0d5b668c0a\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "get Playlist By Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playlist trouvée\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"playlistId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/playlist/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "playlist",
+                "{{playlistId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/library/playlist/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "library",
+                    "playlist",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eeb1afd1-074b-76d6-1c5b-e0902e4610e2\",\n  \"name\": \"string\",\n  \"userId\": \"c2b5ebf6-1359-1b01-a784-393bf2bc741c\",\n  \"tracks\": [\n    \"4032858f-b567-6a01-eaba-007c05c19da9\",\n    \"f8a8dc28-7976-ccd1-49a4-7e0d5b668c0a\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "patch Playlist By Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playlist modifiée\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().name).to.include(\"modifiée\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Postman modifiée {{$timestamp}}\",\n  \"tracks\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/playlist/user/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "playlist",
+                "user",
+                "{{playlistId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"tracks\": [\n    \"08f3d84c-0b12-2d3f-518a-90345018523b\",\n    \"10a3cd56-665a-f876-8da4-bfd2b65ecc81\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/library/playlist/user/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "library",
+                    "playlist",
+                    "user",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eeb1afd1-074b-76d6-1c5b-e0902e4610e2\",\n  \"name\": \"string\",\n  \"userId\": \"c2b5ebf6-1359-1b01-a784-393bf2bc741c\",\n  \"tracks\": [\n    \"4032858f-b567-6a01-eaba-007c05c19da9\",\n    \"f8a8dc28-7976-ccd1-49a4-7e0d5b668c0a\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "delete Playlist By Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playlist supprimée\", () => {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/playlist/user/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "playlist",
+                "user",
+                "{{playlistId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/library/playlist/user/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "library",
+                    "playlist",
+                    "user",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "get Playlist supprimée",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playlist introuvable après suppression\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/playlist/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "playlist",
+                "{{playlistId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/library/playlist/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "library",
+                    "playlist",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6eefd501-5235-4230-b016-bfd7396057f0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eeb1afd1-074b-76d6-1c5b-e0902e4610e2\",\n  \"name\": \"string\",\n  \"userId\": \"c2b5ebf6-1359-1b01-a784-393bf2bc741c\",\n  \"tracks\": [\n    \"4032858f-b567-6a01-eaba-007c05c19da9\",\n    \"f8a8dc28-7976-ccd1-49a4-7e0d5b668c0a\"\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "pm.test(\"Pas d'erreur serveur\", () => {\r",
+          "    pm.expect(pm.response.code).to.be.below(500);\r",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9080"
+    },
+    {
+      "key": "bearerToken",
+      "secret": true
+    },
+    {
+      "key": "playlistId",
+      "value": ""
+    }
+  ]
+}
