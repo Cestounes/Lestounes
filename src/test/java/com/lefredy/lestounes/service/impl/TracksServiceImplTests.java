@@ -103,7 +103,7 @@ public class TracksServiceImplTests {
     @Test
     void getTracksFiltered_withUpdatedSince_addsTheCriteria() {
         TracksFilterDto dto = new TracksFilterDto();
-        dto.setUpdatedSince(new Date(0));
+        dto.setUpdatedSince(0L);
         when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of());
 
         tracksServiceImpl.getTracksFiltered(dto);
