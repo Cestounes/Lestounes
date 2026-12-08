@@ -108,7 +108,7 @@ public class TracksControllerTests {
     void getTracksFilter_withUpdatedSince_returns200() throws Exception {
         when(tracksService.getTracksFiltered(any())).thenReturn(List.of());
 
-        mockMvc.perform(get("/api/v1/library/track").param("updatedSince", "2026-11-27T08:00:00Z"))
+        mockMvc.perform(get("/api/v1/library/track").param("updatedSince", "0"))
                 .andExpect(status().isOk());
     }
 
