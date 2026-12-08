@@ -49,7 +49,7 @@ public class TracksServiceImpl implements TracksService {
             query.addCriteria(Criteria.where("genres").is(tracksFilterDto.getGenre().toLowerCase(Locale.ROOT)));
         }
         if (tracksFilterDto.getUpdatedSince() != null) {
-            query.addCriteria(Criteria.where("updatedAt").gte(tracksFilterDto.getUpdatedSince()));
+            query.addCriteria(Criteria.where("updatedAt").gte(new Date(tracksFilterDto.getUpdatedSince())));
         }
 
         query.with(PageRequest.of(tracksFilterDto.getPage(), tracksFilterDto.getPageNbLimit(), Sort.by("title")));

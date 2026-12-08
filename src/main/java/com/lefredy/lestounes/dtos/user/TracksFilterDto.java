@@ -22,8 +22,8 @@ public class TracksFilterDto {
     @Min(1)
     Integer pageNbLimit = 100;
     Date updatedAt;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    Date updatedSince;
+    @Min(0)
+    Long updatedSince;
 
     public String getGenre() {
         return genre;
@@ -89,11 +89,11 @@ public class TracksFilterDto {
         return updatedAt;
     }
 
-    public Date getUpdatedSince() {
+    public Long getUpdatedSince() {
         return updatedSince;
     }
 
-    public void setUpdatedSince(Date updatedSince) {
+    public void setUpdatedSince(Long updatedSince) {
         this.updatedSince = updatedSince;
     }
 }
