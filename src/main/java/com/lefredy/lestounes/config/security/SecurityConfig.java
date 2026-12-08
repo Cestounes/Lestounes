@@ -24,7 +24,7 @@ public class SecurityConfig {
 
                 return http
                                 .authorizeHttpRequests(auth -> auth
-                                                .requestMatchers("/api/v*/users/auth/public/**", "/error").permitAll()
+                                                .requestMatchers("/api/v*/users/auth/public/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                                                 .requestMatchers("/api/v*/admin/**",
                                                                 "/api/v*/library/playlist/admin/**",
                                                                 "/api/v*/users/auth/grant/**",
