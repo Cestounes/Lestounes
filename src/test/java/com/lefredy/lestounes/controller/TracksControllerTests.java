@@ -104,4 +104,20 @@ public class TracksControllerTests {
 
         verify(tracksService, never()).getTracksFiltered(any());
     }
+    @Test
+    void getTracksFilter_withUpdatedSince_returns200() throws Exception {
+        when(tracksService.getTracksFiltered(any())).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/v1/library/track").param("updatedSince", "2026-11-27T08:00:00Z"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void getTracksFilter_updatedSinceWithoutTime_returns400() throws Exception {
+        mockMvc.perform(get("/api/v1/library/track").param("updatedSince", "2026-11-27"))
+                .andExpect(status().isBadRequest());
+
+        verify(tracksService, never()).getTracksFiltered(any());
+    }
+
 }

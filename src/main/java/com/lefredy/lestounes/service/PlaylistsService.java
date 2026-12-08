@@ -2,6 +2,7 @@ package com.lefredy.lestounes.service;
 
 
 import com.lefredy.lestounes.dtos.user.PlaylistsDto;
+import com.lefredy.lestounes.dtos.user.PlaylistsFilterDto;
 import com.lefredy.lestounes.dtos.user.PlaylistsUpdateDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
 import com.lefredy.lestounes.schemas.Playlists;
@@ -24,4 +25,6 @@ public interface PlaylistsService {
     void adminDeletePlaylistsById(UUID id) throws DocumentNotFoundException;
 
     Playlists adminUpdatePlaylistsById(UUID id, PlaylistsDto playlistsDto) throws DocumentNotFoundException;
+
+    List<Playlists> getPlaylistsFiltered(PlaylistsFilterDto playlistsFilterDto);
 }

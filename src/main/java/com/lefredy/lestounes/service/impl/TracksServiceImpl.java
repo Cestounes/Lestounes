@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -44,8 +45,11 @@ public class TracksServiceImpl implements TracksService {
         addContainsFilter(query, "album", tracksFilterDto.getAlbum());
         addContainsFilter(query, "albumArtist", tracksFilterDto.getAlbumArtist());
 
-        if (tracksFilterDto.getGenre() != null) {
+        if (tracksFilterDto.getGenre() != null && !tracksFilterDto.getGenre().isBlank()) {
             query.addCriteria(Criteria.where("genres").is(tracksFilterDto.getGenre().toLowerCase(Locale.ROOT)));
+        }
+        if (tracksFilterDto.getUpdatedSince() != null) {
+            query.addCriteria(Criteria.where("updatedAt").gte(tracksFilterDto.getUpdatedSince()));
         }
 
         query.with(PageRequest.of(tracksFilterDto.getPage(), tracksFilterDto.getPageNbLimit(), Sort.by("title")));

@@ -13,8 +13,8 @@ import java.util.UUID;
 public class Tracks {
     @Id
     private UUID id;
-    private String path;
     @Indexed(unique = true)
+    private String path;
     private String title;
     private Long length;
     private List<String> artists;
@@ -28,7 +28,6 @@ public class Tracks {
     private String comment;
     private Date updatedAt;
     private Boolean deleted;
-
     public Tracks(TracksDto tracksDto) {
         this.id = UUID.randomUUID();
         this.path = tracksDto.getPath();
@@ -170,4 +169,5 @@ public class Tracks {
     public void setDeleted(Boolean deleted) {
         this.deleted = deleted;
     }
+
 }
