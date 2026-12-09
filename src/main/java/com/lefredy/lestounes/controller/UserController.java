@@ -18,11 +18,15 @@ import java.util.UUID;
 @RestController
 @RequestMapping(value = "/api/v{version}/users",version = "1")
 class UserController {
-    @Autowired
-    private UserService userService;
-    @Autowired
-    JwtUtil jwtUtil;
-@GetMapping()
+    private final UserService userService;
+    private final JwtUtil jwtUtil;
+
+    public UserController(UserService userService, JwtUtil jwtUtil) {
+        this.userService = userService;
+        this.jwtUtil = jwtUtil;
+    }
+
+    @GetMapping()
     public ResponseEntity<List<UserResponseDto>> getAll(){
     return ResponseEntity.ok(userService.getUsers().stream().map(UserResponseDto::new).toList());
 }

@@ -19,12 +19,15 @@ import java.util.UUID;
 @Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private MongoUserRepository personRepository;
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-    @Autowired
-    private JwtUtil jwtUtil;
+    private final MongoUserRepository personRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
+
+    public UserServiceImpl(MongoUserRepository personRepository, PasswordEncoder passwordEncoder, JwtUtil jwtUtil) {
+        this.personRepository = personRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
+    }
 
     public List<User> getUsers() {
         return personRepository.findAll();

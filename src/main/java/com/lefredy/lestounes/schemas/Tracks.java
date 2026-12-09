@@ -54,9 +54,6 @@ public class Tracks {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
 
     public String getPath() {
         return path;
