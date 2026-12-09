@@ -37,7 +37,8 @@
         </sonar.cpd.exclusions>
         <sonar.coverage.exclusions>
             **/dtos/**,
-            **/config/**
+            **/config/**,
+            **/LestounesApplication/**
         </sonar.coverage.exclusions>
     </properties>
     <dependencies>

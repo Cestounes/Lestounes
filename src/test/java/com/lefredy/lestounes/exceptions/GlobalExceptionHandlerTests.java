@@ -1,6 +1,7 @@
 package com.lefredy.lestounes.exceptions;
 
 import com.sun.jdi.Method;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.security.SignatureException;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
@@ -47,6 +48,12 @@ class GlobalExceptionHandlerTests {
     @Test
     void  handleJWTSignatureException_return401(){
         ProblemDetail problem = handler.handleJWTSignatureException();
+
+        assertEquals(401, problem.getStatus());
+    }
+    @Test
+    void  handlehandleJwtException_return401(){
+        ProblemDetail problem = handler.handleJwtException(new JwtException("uwu"));
 
         assertEquals(401, problem.getStatus());
     }
