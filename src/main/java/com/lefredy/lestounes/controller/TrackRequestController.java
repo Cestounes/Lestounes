@@ -17,8 +17,11 @@ import java.util.UUID;
 @RequestMapping(value = "/api/v{version}/library/trackrequest",version = "1")
 public class TrackRequestController {
 
-    @Autowired
-    private TrackRequestService createTrackRequestService;
+    private final TrackRequestService createTrackRequestService;
+
+    public TrackRequestController(TrackRequestService createTrackRequestService) {
+        this.createTrackRequestService = createTrackRequestService;
+    }
 
     @GetMapping("")
     public ResponseEntity<List<TrackRequest>> getCreateTrackRequest() {

@@ -15,18 +15,19 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-        @Autowired
-        private JwtFilter jwtFilter;
+        private final JwtFilter jwtFilter;
 
-        @Bean
+    public SecurityConfig(JwtFilter jwtFilter) {
+        this.jwtFilter = jwtFilter;
+    }
+
+    @Bean
         SecurityFilterChain securityFilterChain(HttpSecurity http)
                         throws Exception {
 
                 return http
                                 .authorizeHttpRequests(auth -> auth
-                                                .requestMatchers("/api/v*/users/auth/public/**", "/v3/api-docs/**",
-                                                                "/swagger-ui/**", "/swagger-ui.html")
-                                                .permitAll()
+                                                .requestMatchers("/api/v*/users/auth/public/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                                                 .requestMatchers("/api/v*/admin/**",
                                                                 "/api/v*/library/playlist/admin/**",
                                                                 "/api/v*/users/auth/grant/**",

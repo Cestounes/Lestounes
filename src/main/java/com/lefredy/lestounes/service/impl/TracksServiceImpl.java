@@ -27,14 +27,17 @@ import java.util.regex.Pattern;
 @Service
 public class TracksServiceImpl implements TracksService {
 
-    @Autowired
-    private TracksRepository tracksRepository;
+    private final TracksRepository tracksRepository;
 
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    private final MongoTemplate mongoTemplate;
 
     @Value("${MUSIC_ROOT:./music}")
     private String musicRoot;
+
+    public TracksServiceImpl(TracksRepository tracksRepository, MongoTemplate mongoTemplate) {
+        this.tracksRepository = tracksRepository;
+        this.mongoTemplate = mongoTemplate;
+    }
 
     @Override
     public List<Tracks> getTracksFiltered(TracksFilterDto tracksFilterDto) {
@@ -64,7 +67,7 @@ public class TracksServiceImpl implements TracksService {
     }
     @Override
     public Tracks getTrackById(UUID id) throws DocumentNotFoundException {
-        return tracksRepository.findById(id).orElseThrow(DocumentNotFoundException::new);
+        return tracksRepository.findById(id).orElseThrow(() -> new DocumentNotFoundException("track no found"));
     }
     @Override
     public Resource getTrackFileById(UUID id) {

@@ -18,8 +18,11 @@ import java.util.UUID;
 @RequestMapping(value = "/api/v{version}/library/playlist",version = "1")
 public class PlaylistsController {
 
-    @Autowired
-    private PlaylistsService playlistsService;
+    private final PlaylistsService playlistsService;
+
+    public PlaylistsController(PlaylistsService playlistsService) {
+        this.playlistsService = playlistsService;
+    }
 
     @GetMapping("")
     public ResponseEntity<List<PlaylistsResponseDto>> getPlaylistFilter(@Valid @ModelAttribute PlaylistsFilterDto playlistsFilterDto) {

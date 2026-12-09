@@ -13,8 +13,11 @@ import java.util.UUID;
 @Service
 public class PlaySessionMetricServiceImpl implements PlaySessionMetricService {
 
-    @Autowired
-    private MongoPlaySessionMetricsRepository playSessionMetricsRepository;
+    private final MongoPlaySessionMetricsRepository playSessionMetricsRepository;
+
+    public PlaySessionMetricServiceImpl(MongoPlaySessionMetricsRepository playSessionMetricsRepository) {
+        this.playSessionMetricsRepository = playSessionMetricsRepository;
+    }
 
     @Override
     public List<PlaySessionMetrics> getUsersMetrics() {

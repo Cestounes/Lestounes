@@ -32,6 +32,14 @@
         <!-- SonarQube configuration -->
         <sonar.organization>cestounes</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.cpd.exclusions>
+            **/dtos/**
+        </sonar.cpd.exclusions>
+        <sonar.coverage.exclusions>
+            **/dtos/**,
+            **/config/**,
+            **/LestounesApplication/**
+        </sonar.coverage.exclusions>
     </properties>
     <dependencies>
         <dependency>

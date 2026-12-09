@@ -21,10 +21,13 @@ import java.util.UUID;
 @RequestMapping(value = "/api/v{version}/library/track",version = "1")
 public class TracksController {
 
-    @Autowired
-    private TracksService tracksService;
+    private final TracksService tracksService;
 
     static final MediaType Audio_MP = MediaType.parseMediaType("audio/mpeg");
+
+    public TracksController(TracksService tracksService) {
+        this.tracksService = tracksService;
+    }
 
     @GetMapping("")
     public ResponseEntity<List<Tracks>> getTracksFilter(@Valid @ModelAttribute TracksFilterDto tracksFilterDto) {

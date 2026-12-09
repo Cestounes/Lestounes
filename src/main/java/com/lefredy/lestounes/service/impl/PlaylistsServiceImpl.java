@@ -23,12 +23,15 @@ import java.util.regex.Pattern;
 @Service
 public class PlaylistsServiceImpl implements PlaylistsService {
 
-    @Autowired
-    private PlaylistsRepository playlistsRepository;
-    @Autowired
-    private UserService userService;
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    private final PlaylistsRepository playlistsRepository;
+    private final UserService userService;
+    private final MongoTemplate mongoTemplate;
+
+    public PlaylistsServiceImpl(PlaylistsRepository playlistsRepository, UserService userService, MongoTemplate mongoTemplate) {
+        this.playlistsRepository = playlistsRepository;
+        this.userService = userService;
+        this.mongoTemplate = mongoTemplate;
+    }
 
 
     @Override
@@ -38,7 +41,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
 
     @Override
     public Playlists getPlaylistsById(UUID id) throws DocumentNotFoundException {
-        return playlistsRepository.findById(id).orElseThrow(DocumentNotFoundException::new);
+        return playlistsRepository.findById(id).orElseThrow(() -> new DocumentNotFoundException("Playlist not found"));
     }
 
     @Override
@@ -72,7 +75,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     @Override
     public void adminDeletePlaylistsById(UUID id) throws DocumentNotFoundException {
         if (!playlistsRepository.existsById(id)) {
-            throw new DocumentNotFoundException();
+            throw new DocumentNotFoundException("Playlist to delete was not found");
         }
         playlistsRepository.deleteById(id);
     }
