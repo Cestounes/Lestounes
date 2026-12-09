@@ -5,6 +5,7 @@ import com.lefredy.lestounes.dtos.user.UserResponseDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
 import com.lefredy.lestounes.service.UserService;
 import com.lefredy.lestounes.utils.JwtUtil;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,11 +37,11 @@ public ResponseEntity<String> refreshLogin(@AuthenticationPrincipal String usern
 
 
 @PostMapping("auth/public/sign-up")
-    public ResponseEntity<UserResponseDto> signUp(@RequestBody UserDto userDto){
+    public ResponseEntity<UserResponseDto> signUp(@Valid @RequestBody UserDto userDto){
     return ResponseEntity.status(HttpStatus.CREATED).body(new UserResponseDto(userService.signUp(userDto)));
 }
 @PostMapping("auth/public/login")
-    public ResponseEntity<String> login(@RequestBody UserDto userDto){
+    public ResponseEntity<String> login(@Valid @RequestBody UserDto userDto){
     return ResponseEntity.ok(userService.login(userDto));
  }
 
