@@ -30,13 +30,13 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -45,7 +45,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
-
 
 @ExtendWith(MockitoExtension.class)
 public class UserServiceImplTests {
@@ -58,7 +57,6 @@ public class UserServiceImplTests {
     @InjectMocks
     private UserServiceImpl userService;
 
-
     @Test
     void getUsers_returnEmptyList() {
         when(personRepository.findAll()).thenReturn(List.of());
@@ -68,79 +66,91 @@ public class UserServiceImplTests {
 
     @Test
     void getUserById_returnOneUser() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         when(personRepository.findById(any(UUID.class))).thenReturn(Optional.of(user));
         assertEquals(userService.getUserById(UUID.randomUUID()), user);
         verify(personRepository).findById(any(UUID.class));
     }
+
     @Test
     void getUserById_throwsDocumentNotFound() {
         when(personRepository.findById(any(UUID.class))).thenReturn(Optional.empty());
-        assertThrows(DocumentNotFoundException.class,() -> userService.getUserById(UUID.randomUUID()));
+        assertThrows(DocumentNotFoundException.class, () -> userService.getUserById(UUID.randomUUID()));
         verify(personRepository).findById(any(UUID.class));
     }
 
     @Test
     void getByUsername_returnOneUser() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         when(personRepository.findByUsername(anyString())).thenReturn(Optional.of(user));
         assertEquals(userService.getByUsername("wow"), user);
         verify(personRepository).findByUsername(anyString());
     }
+
     @Test
     void getByUsername_throwsDocumentNotFound() {
         when(personRepository.findByUsername(anyString())).thenReturn(Optional.empty());
-        assertThrows(DocumentNotFoundException.class,() -> userService.getByUsername("wow"));
+        assertThrows(DocumentNotFoundException.class, () -> userService.getByUsername("wow"));
         verify(personRepository).findByUsername(anyString());
     }
 
     @Test
     void signUp_returnOneUser() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         UserDto userDto = new UserDto();
         userDto.setPassword("wow");
         userDto.setUsername("wow");
         when(personRepository.save(any())).thenReturn(user);
-        assertEquals(userService.signUp(userDto),user);
+        assertEquals(userService.signUp(userDto), user);
         verify(personRepository).save(any());
     }
 
     @Test
     void login_returnJwtToken() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         UserDto userDto = new UserDto();
         userDto.setPassword("wow");
         userDto.setUsername("wow");
         when(personRepository.findByUsername(anyString())).thenReturn(Optional.of(user));
-        when(passwordEncoder.matches(any(),any())).thenReturn(true);
+        when(passwordEncoder.matches(any(), any())).thenReturn(true);
         when(jwtUtil.generateToken("wow")).thenReturn("token");
         assertEquals("token", userService.login(userDto));
     }
+
     @Test
     void login_returnAuthentificationError() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         UserDto userDto = new UserDto();
         userDto.setPassword("wow");
         userDto.setUsername("wow");
         when(personRepository.findByUsername(anyString())).thenReturn(Optional.of(user));
-        when(passwordEncoder.matches(any(),any())).thenReturn(false);
-        assertThrows(AuthentificationUnSuccessfulException.class,() -> userService.login(userDto));
+        when(passwordEncoder.matches(any(), any())).thenReturn(false);
+        assertThrows(AuthentificationUnSuccessfulException.class, () -> userService.login(userDto));
+    }
+
+    @Test
+    void login_unknownUsernameReturnsAuthentificationError() {
+        UserDto userDto = new UserDto();
+        userDto.setPassword("wow");
+        userDto.setUsername("inconnu");
+        when(personRepository.findByUsername(anyString())).thenReturn(Optional.empty());
+        assertThrows(AuthentificationUnSuccessfulException.class, () -> userService.login(userDto));
     }
 
     @Test
     void updateUser_returnUpdatedPassword() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         UserUpdateDto userUpdateDto = new UserUpdateDto();
         userUpdateDto.setPassword(Optional.of("wow"));
         when(personRepository.findById(any(UUID.class))).thenReturn(Optional.of(user));
         when(passwordEncoder.encode(any())).thenReturn("encodedpassword");
         when(personRepository.save(any())).thenReturn(user);
-        assertEquals("encodedpassword", userService.updateUser(UUID.randomUUID(),userUpdateDto).getPassword());
+        assertEquals("encodedpassword", userService.updateUser(UUID.randomUUID(), userUpdateDto).getPassword());
     }
 
     @Test
     void grantAdmin_hasAdmin() {
-        User user = new User("wow","wow");
+        User user = new User("wow", "wow");
         when(personRepository.findById(any(UUID.class))).thenReturn(Optional.of(user));
         when(personRepository.save(any())).thenReturn(user);
         assertTrue(userService.grantAdmin(UUID.randomUUID()).getRoles().contains(eRoles.ADMIN));
