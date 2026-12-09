@@ -14,8 +14,11 @@ import java.util.UUID;
 @Service
 public class TrackRequestServiceImpl implements TrackRequestService {
 
-    @Autowired
-    private TrackRequestRepository trackRequestRepository;
+    private final TrackRequestRepository trackRequestRepository;
+
+    public TrackRequestServiceImpl(TrackRequestRepository trackRequestRepository) {
+        this.trackRequestRepository = trackRequestRepository;
+    }
 
     @Override
     public List<TrackRequest> getTrackRequests() {

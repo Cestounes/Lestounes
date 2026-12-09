@@ -23,12 +23,15 @@ import java.util.regex.Pattern;
 @Service
 public class PlaylistsServiceImpl implements PlaylistsService {
 
-    @Autowired
-    private PlaylistsRepository playlistsRepository;
-    @Autowired
-    private UserService userService;
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    private final PlaylistsRepository playlistsRepository;
+    private final UserService userService;
+    private final MongoTemplate mongoTemplate;
+
+    public PlaylistsServiceImpl(PlaylistsRepository playlistsRepository, UserService userService, MongoTemplate mongoTemplate) {
+        this.playlistsRepository = playlistsRepository;
+        this.userService = userService;
+        this.mongoTemplate = mongoTemplate;
+    }
 
 
     @Override

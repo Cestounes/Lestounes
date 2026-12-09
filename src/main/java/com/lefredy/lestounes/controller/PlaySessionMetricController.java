@@ -12,8 +12,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(value = "/api/v{version}/metrics/PlaySession", version = "1")
 public class PlaySessionMetricController {
 
-    @Autowired
-    private PlaySessionMetricService playSessionMetricService;
+    private final PlaySessionMetricService playSessionMetricService;
+
+    public PlaySessionMetricController(PlaySessionMetricService playSessionMetricService) {
+        this.playSessionMetricService = playSessionMetricService;
+    }
 
     @PostMapping("")
     public ResponseEntity<Void> createPlaySessionMetric(@Valid @RequestBody PlaySessionMetricDto playSessionMetricDto) {
