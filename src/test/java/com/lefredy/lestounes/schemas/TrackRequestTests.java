@@ -43,7 +43,7 @@ public class TrackRequestTests {
         assertEquals(Optional.of((short) 1969), trackRequest.getSetYear());
     }
     @Test
-    void constructo_sets() {
+    void empty_tryAllSet() {
         TrackRequest trackRequest = new TrackRequest();
         trackRequest.setId(UUID.randomUUID());
         trackRequest.setType(eRequestTrackType.ALBUM);

@@ -45,7 +45,8 @@ public class TracksTests {
         assertNotNull(track.getUpdatedAt());
         assertFalse(track.getDeleted());
     }
-    void empty_trieAllSet(){
+    @Test
+    void empty_tryAllSet(){
         Date dateNow = Date.from(Instant.now());
         Tracks track = new Tracks();
         track.setPath("Glad/Single/Roach.mp3");
