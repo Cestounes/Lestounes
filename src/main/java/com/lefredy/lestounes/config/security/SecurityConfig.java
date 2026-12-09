@@ -15,10 +15,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-        @Autowired
-        private JwtFilter jwtFilter;
+        private final JwtFilter jwtFilter;
 
-        @Bean
+    public SecurityConfig(JwtFilter jwtFilter) {
+        this.jwtFilter = jwtFilter;
+    }
+
+    @Bean
         SecurityFilterChain securityFilterChain(HttpSecurity http)
                         throws Exception {
 
