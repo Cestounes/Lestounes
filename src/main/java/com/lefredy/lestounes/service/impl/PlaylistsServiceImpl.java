@@ -38,7 +38,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
 
     @Override
     public Playlists getPlaylistsById(UUID id) throws DocumentNotFoundException {
-        return playlistsRepository.findById(id).orElseThrow(DocumentNotFoundException::new);
+        return playlistsRepository.findById(id).orElseThrow(() -> new DocumentNotFoundException("Playlist not found"));
     }
 
     @Override
@@ -72,7 +72,7 @@ public class PlaylistsServiceImpl implements PlaylistsService {
     @Override
     public void adminDeletePlaylistsById(UUID id) throws DocumentNotFoundException {
         if (!playlistsRepository.existsById(id)) {
-            throw new DocumentNotFoundException();
+            throw new DocumentNotFoundException("Playlist to delete was not found");
         }
         playlistsRepository.deleteById(id);
     }

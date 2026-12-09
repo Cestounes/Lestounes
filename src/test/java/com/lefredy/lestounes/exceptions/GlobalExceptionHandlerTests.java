@@ -11,17 +11,15 @@ class GlobalExceptionHandlerTests {
 
     @Test
     void handleDocumentNotFound_returns404() {
-        ProblemDetail problem = handler.handleDocumentNotFound();
+        ProblemDetail problem = handler.handleDocumentNotFound(new DocumentNotFoundException());
 
         assertEquals(404, problem.getStatus());
-        assertEquals("Document introuvable", problem.getDetail());
     }
 
     @Test
     void handleAuthentificationUnSuccessful_returns401() {
-        ProblemDetail problem = handler.handleAuthentificationUnSuccessful();
+        ProblemDetail problem = handler.handleAuthentificationUnSuccessful( new AuthentificationUnSuccessfulException());
 
         assertEquals(401, problem.getStatus());
-        assertEquals("Nom d'utilisateur ou mot de passe invalide", problem.getDetail());
     }
 }

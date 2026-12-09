@@ -31,12 +31,12 @@ public class UserServiceImpl implements UserService {
     }
 
     public User getUserById(UUID id) throws DocumentNotFoundException {
-        return personRepository.findById(id).orElseThrow(DocumentNotFoundException::new);
+        return personRepository.findById(id).orElseThrow(() -> new DocumentNotFoundException("Person not found"));
     }
 
     @Override
     public User getByUsername(String username) throws DocumentNotFoundException {
-        return personRepository.findByUsername(username).orElseThrow(DocumentNotFoundException::new);
+        return personRepository.findByUsername(username).orElseThrow(() -> new DocumentNotFoundException("Username not found"));
     }
 
     public User signUp(UserDto userDto) {

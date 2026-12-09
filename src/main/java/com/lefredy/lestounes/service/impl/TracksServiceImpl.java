@@ -64,7 +64,7 @@ public class TracksServiceImpl implements TracksService {
     }
     @Override
     public Tracks getTrackById(UUID id) throws DocumentNotFoundException {
-        return tracksRepository.findById(id).orElseThrow(DocumentNotFoundException::new);
+        return tracksRepository.findById(id).orElseThrow(() -> new DocumentNotFoundException("track no found"));
     }
     @Override
     public Resource getTrackFileById(UUID id) {
