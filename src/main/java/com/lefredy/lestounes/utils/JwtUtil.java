@@ -12,7 +12,7 @@ import java.util.Date;
 public class JwtUtil {
     SecretKey key = Jwts.SIG.HS256.key().build();
 
-    private static final long EXPIRATION_MS = 15 * 60 * 1000;
+    private static final long EXPIRATION_MS = 60 * 60 * 1000; // debug is a pain, send help
 
     public String generateToken(String username) {
         return Jwts.builder().subject(username)
