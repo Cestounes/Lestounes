@@ -1,17 +1,24 @@
 package com.lefredy.lestounes.exceptions;
 
 import com.mongodb.MongoWriteException;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.MalformedJwtException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import io.jsonwebtoken.security.SignatureException;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
+//TODO : add logging for all exceptions with stack trace information.
     @ExceptionHandler(DocumentNotFoundException.class)
     public ProblemDetail handleDocumentNotFound() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Document introuvable");
@@ -35,4 +42,22 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleJWTSignatureException(){
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "The jwt token was not signed by this application");
     }
+    @ExceptionHandler(JwtException.class)
+    public ProblemDetail handleJwtException(JwtException exception){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ProblemDetail handleValidation(MethodArgumentNotValidException ex) {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("The following fields were incorrect : ");
+        ex.getBindingResult().getFieldErrors().forEach(error ->
+                stringBuilder.append("[%s : %s] ".formatted(error.getField(), error.getDefaultMessage())));
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, stringBuilder.toString());
+    }
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail UnknowException(Exception ex){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "The exception is unknown, please check the logs and report to the official repository.");
+        // TODO: add logging here
+    }
+
 }
