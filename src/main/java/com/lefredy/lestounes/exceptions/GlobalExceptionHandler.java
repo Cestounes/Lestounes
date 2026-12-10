@@ -21,20 +21,20 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DocumentNotFoundException.class)
     public ProblemDetail handleDocumentNotFound(DocumentNotFoundException ex) {
-        log.warn("Document introuvable : {}", ex.getMessage());
+        log.warn("Document not found: {}", ex.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
     @ExceptionHandler(AuthentificationUnSuccessfulException.class)
     public ProblemDetail handleAuthentificationUnSuccessful(AuthentificationUnSuccessfulException exception) {
-        log.warn("Échec d'authentification");
+        log.warn("Authentication failed");
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
     }
 
     @ExceptionHandler(DuplicateKeyException.class)
     public ProblemDetail handleDuplicateKeyException(DuplicateKeyException ex) {
         Throwable cause = ex.getMostSpecificCause();
-        log.warn("Valeur déjà présente : {}", cause.getMessage());
+        log.warn("Duplicate value: {}", cause.getMessage());
         if (cause instanceof MongoWriteException writeException) {
             return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, writeException.getError().getMessage());
         }
@@ -43,13 +43,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(SignatureException.class)
     public ProblemDetail handleJWTSignatureException() {
-        log.warn("Signature JWT invalide");
+        log.warn("Invalid JWT signature");
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "The jwt token was not signed by this application");
     }
 
     @ExceptionHandler(JwtException.class)
     public ProblemDetail handleJwtException(JwtException exception) {
-        log.warn("JWT invalide : {}", exception.getMessage());
+        log.warn("Invalid JWT: {}", exception.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
     }
 
@@ -59,25 +59,25 @@ public class GlobalExceptionHandler {
         stringBuilder.append("The following fields were incorrect : ");
         ex.getBindingResult().getFieldErrors().forEach(error ->
                 stringBuilder.append("[%s : %s] ".formatted(error.getField(), error.getDefaultMessage())));
-        log.warn("Requête invalide : {}", stringBuilder);
+        log.warn("Invalid request: {}", stringBuilder);
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, stringBuilder.toString());
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ProblemDetail handleArgumentTypeMismatchException(MethodArgumentTypeMismatchException ex) {
-        log.warn("Paramètre invalide : {}", ex.getMessage());
+        log.warn("Invalid parameter: {}", ex.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(HttpMessageConversionException.class)
     public ProblemDetail handleHttpMessageConversionErrorException(HttpMessageConversionException ex) {
-        log.warn("Corps de requête illisible : {}", ex.getMessage());
+        log.warn("Unreadable request body: {}", ex.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnknowException(Exception ex) {
-        log.error("Exception inconnue", ex);
+        log.error("Unknown exception", ex);
         return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "The exception is unknown, please check the logs and report to the official repository.");
     }
 }
