@@ -11,5 +11,5 @@ public interface PlaySessionMetricService {
 
     List<PlaySessionMetrics> getThisUserMetric(UUID userId);
 
-    PlaySessionMetrics createPlaySessionMetric(PlaySessionMetricDto playSessionMetricDto);
+    PlaySessionMetrics createPlaySessionMetric(String username, PlaySessionMetricDto playSessionMetricDto);
 }

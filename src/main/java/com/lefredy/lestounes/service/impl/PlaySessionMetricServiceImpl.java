@@ -4,6 +4,7 @@ import com.lefredy.lestounes.dtos.playsession.PlaySessionMetricDto;
 import com.lefredy.lestounes.repository.MongoPlaySessionMetricsRepository;
 import com.lefredy.lestounes.schemas.PlaySessionMetrics;
 import com.lefredy.lestounes.service.PlaySessionMetricService;
+import com.lefredy.lestounes.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,9 +15,10 @@ import java.util.UUID;
 public class PlaySessionMetricServiceImpl implements PlaySessionMetricService {
 
     private final MongoPlaySessionMetricsRepository playSessionMetricsRepository;
-
-    public PlaySessionMetricServiceImpl(MongoPlaySessionMetricsRepository playSessionMetricsRepository) {
+    private final UserService userService;
+    public PlaySessionMetricServiceImpl(MongoPlaySessionMetricsRepository playSessionMetricsRepository, UserService userService) {
         this.playSessionMetricsRepository = playSessionMetricsRepository;
+        this.userService= userService;
     }
 
     @Override
@@ -30,7 +32,8 @@ public class PlaySessionMetricServiceImpl implements PlaySessionMetricService {
     }
 
     @Override
-    public PlaySessionMetrics createPlaySessionMetric(PlaySessionMetricDto playSessionMetricDto) {
-        return playSessionMetricsRepository.save(new PlaySessionMetrics(playSessionMetricDto));
+    public PlaySessionMetrics createPlaySessionMetric(String username,PlaySessionMetricDto playSessionMetricDto) {
+
+        return playSessionMetricsRepository.save(new PlaySessionMetrics(playSessionMetricDto,userService.getByUsername(username).getId()));
     }
 }

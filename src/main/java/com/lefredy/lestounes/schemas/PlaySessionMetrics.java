@@ -14,34 +14,34 @@ public class PlaySessionMetrics {
     @Id
     private UUID id;
     private UUID trackId;
-    private String trackTitle;
+    private String trackPath;
     private UUID userId;
     private Long startMs;
     private Long endMs;
     private eMediaStartAction startAction;
     private eMediaStopAction stopAction;
-    private Date timeStamp;
+    private Date timestamp;
 
     public PlaySessionMetrics() {
 
     }
 
-    public PlaySessionMetrics(UUID trackId, String trackTitle, UUID userId, Long startMs, Long endMs,
-            eMediaStartAction startAction, eMediaStopAction stopAction, Date timeStamp) {
+    public PlaySessionMetrics(UUID trackId, String trackPath, Long startMs, Long endMs,
+            eMediaStartAction startAction, eMediaStopAction stopAction, Date timestamp, UUID userId) {
         this.id = UUID.randomUUID();
         this.trackId = trackId;
-        this.trackTitle = trackTitle;
-        this.userId = userId;
+        this.trackPath = trackPath;
         this.startMs = startMs;
         this.endMs = endMs;
         this.startAction = startAction;
         this.stopAction = stopAction;
-        this.timeStamp = timeStamp;
+        this.timestamp = timestamp;
+        this.userId = userId;
     }
 
-    public PlaySessionMetrics(PlaySessionMetricDto dto) {
-        this(dto.trackId(), dto.trackTitle(), dto.userId(), dto.startMs(), dto.endMs(),
-                dto.startAction(), dto.stopAction(), dto.timeStamp());
+    public PlaySessionMetrics(PlaySessionMetricDto dto, UUID userId) {
+        this(dto.trackId(), dto.trackPath(), dto.startMs(), dto.endMs(),
+                dto.startAction(), dto.stopAction(), dto.timestamp(), userId);
     }
 
     public UUID getId() {
@@ -58,14 +58,6 @@ public class PlaySessionMetrics {
 
     public void setTrackId(UUID trackId) {
         this.trackId = trackId;
-    }
-
-    public String getTrackTitle() {
-        return trackTitle;
-    }
-
-    public void setTrackTitle(String trackTitle) {
-        this.trackTitle = trackTitle;
     }
 
     public UUID getUserId() {
@@ -108,11 +100,19 @@ public class PlaySessionMetrics {
         this.stopAction = stopAction;
     }
 
-    public Date getTimeStamp() {
-        return timeStamp;
+    public Date getTimestamp() {
+        return timestamp;
     }
 
-    public void setTimeStamp(Date timeStamp) {
-        this.timeStamp = timeStamp;
+    public void setTimestamp(Date timeStamp) {
+        this.timestamp = timeStamp;
+    }
+
+    public String getTrackPath() {
+        return trackPath;
+    }
+
+    public void setTrackPath(String trackPath) {
+        this.trackPath = trackPath;
     }
 }
