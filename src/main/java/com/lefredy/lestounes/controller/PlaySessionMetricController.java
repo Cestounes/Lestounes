@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,8 +20,8 @@ public class PlaySessionMetricController {
     }
 
     @PostMapping("")
-    public ResponseEntity<Void> createPlaySessionMetric(@Valid @RequestBody PlaySessionMetricDto playSessionMetricDto) {
-        playSessionMetricService.createPlaySessionMetric(playSessionMetricDto);
+    public ResponseEntity<Void> createPlaySessionMetric(@AuthenticationPrincipal String username, @Valid @RequestBody PlaySessionMetricDto playSessionMetricDto) {
+        playSessionMetricService.createPlaySessionMetric(username, playSessionMetricDto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

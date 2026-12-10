@@ -43,11 +43,12 @@ public class PlaySessionMetricControllerTests {
                                     "endMs": 1000,
                                     "startAction": "START",
                                     "stopAction": "END",
-                                    "timeStamp": 1764100000000
+                                    "trackPath" : "/johncena",
+                                    "timestamp": 1764100000000
                                 }
                                 """))
                 .andExpect(status().isCreated());
-        verify(playSessionMetricService).createPlaySessionMetric(any());
+        verify(playSessionMetricService).createPlaySessionMetric(any(),any());
     }
 
     @Test
@@ -61,6 +62,6 @@ public class PlaySessionMetricControllerTests {
                                 }
                                 """))
                 .andExpect(status().isBadRequest());
-        verify(playSessionMetricService, never()).createPlaySessionMetric(any());
+        verify(playSessionMetricService, never()).createPlaySessionMetric(any(),any());
     }
 }
