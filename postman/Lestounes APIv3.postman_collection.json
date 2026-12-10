@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "adc4795e-6379-4792-9afa-1a27e1fbc3f1",
-    "name": "Lestounes APIv2",
+    "_postman_id": "db4bd048-a4e9-4b2f-916a-1666bc93ecd6",
+    "name": "Lestounes APIv3",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "43671792",
-    "_collection_link": "https://go.postman.co/collection/43671792-adc4795e-6379-4792-9afa-1a27e1fbc3f1?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/43671792-db4bd048-a4e9-4b2f-916a-1666bc93ecd6?source=collection_link"
   },
   "item": [
     {
@@ -357,7 +357,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\n  \"endMs\": 8973,\n  \"startAction\": \"PREV\",\n  \"startMs\": 5336,\n  \"stopAction\": \"STOP\",\n  \"timeStamp\": \"1981-04-16T12:33:35.554Z\",\n  \"trackId\": \"44272186-9d3a-8bf0-3fa4-2854ff1e4487\",\n  \"trackTitle\": \"string\",\n  \"userId\": \"8fc5c189-5298-d4f7-c853-3ba0c7a0a007\"\n}",
+                          "raw": "{\n  \"endMs\": 8973,\n  \"startAction\": \"PREV\",\n  \"startMs\": 5336,\n  \"stopAction\": \"STOP\",\n  \"timestamp\": \"1981-04-16T12:33:35.554Z\",\n  \"trackId\": \"44272186-9d3a-8bf0-3fa4-2854ff1e4487\",\n  \"trackPath\": \"/music/Postman/track.mp3\"\n}",
                           "options": {
                             "raw": {
                               "headerFamily": "json",
@@ -396,7 +396,7 @@
                             ],
                             "body": {
                               "mode": "raw",
-                              "raw": "{\n  \"endMs\": 8973,\n  \"startAction\": \"PREV\",\n  \"startMs\": 5336,\n  \"stopAction\": \"STOP\",\n  \"timeStamp\": \"1981-04-16T12:33:35.554Z\",\n  \"trackId\": \"44272186-9d3a-8bf0-3fa4-2854ff1e4487\",\n  \"trackTitle\": \"string\",\n  \"userId\": \"8fc5c189-5298-d4f7-c853-3ba0c7a0a007\"\n}",
+                              "raw": "{\n  \"endMs\": 8973,\n  \"startAction\": \"PREV\",\n  \"startMs\": 5336,\n  \"stopAction\": \"STOP\",\n  \"timestamp\": \"1981-04-16T12:33:35.554Z\",\n  \"trackId\": \"44272186-9d3a-8bf0-3fa4-2854ff1e4487\",\n  \"trackPath\": \"/music/Postman/track.mp3\"\n}",
                               "options": {
                                 "raw": {
                                   "headerFamily": "json",
@@ -1445,7 +1445,7 @@
       ]
     },
     {
-      "name": "Scénarios - Playlist",
+      "name": "Scénarios Playlist",
       "item": [
         {
           "name": "login",
@@ -2303,6 +2303,86 @@
                 {
                   "key": "genre",
                   "value": "jazz"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Tracks - updatedSince passé (tout)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "let tracks = [];",
+                  "try { tracks = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"La réponse est un tableau\", () => pm.expect(tracks).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/track?updatedSince=1970-01-01T00:00:00Z",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "track"
+              ],
+              "query": [
+                {
+                  "key": "updatedSince",
+                  "value": "1970-01-01T00:00:00Z"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Tracks - updatedSince futur (rien)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "let tracks = [];",
+                  "try { tracks = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"Aucune piste mise à jour dans le futur\", () => pm.expect(tracks).to.have.lengthOf(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/library/track?updatedSince=2999-01-01T00:00:00Z",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "library",
+                "track"
+              ],
+              "query": [
+                {
+                  "key": "updatedSince",
+                  "value": "2999-01-01T00:00:00Z"
                 }
               ]
             }
@@ -3523,7 +3603,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackTitle\": \"Postman track\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackPath\": \"/music/Postman/track.mp3\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3568,7 +3648,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackTitle\": \"Postman track\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": 5000,\n  \"endMs\": 8000,\n  \"startAction\": \"SKIP\",\n  \"stopAction\": \"SEEKFORWARD\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackPath\": \"/music/Postman/track.mp3\",\n  \"startMs\": 5000,\n  \"endMs\": 8000,\n  \"startAction\": \"SKIP\",\n  \"stopAction\": \"SEEKFORWARD\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3613,7 +3693,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackTitle\": \"Postman track\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": -1,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackPath\": \"/music/Postman/track.mp3\",\n  \"startMs\": -1,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3658,7 +3738,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackTitle\": \"Postman track\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"JUMP\",\n  \"stopAction\": \"END\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackPath\": \"/music/Postman/track.mp3\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"JUMP\",\n  \"stopAction\": \"END\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3681,7 +3761,7 @@
           "response": []
         },
         {
-          "name": "post Play Session Metric sans titre",
+          "name": "post Play Session Metric sans trackPath",
           "event": [
             {
               "listen": "test",
@@ -3703,7 +3783,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackTitle\": \"\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackPath\": \"\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3748,7 +3828,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackTitle\": \"Postman track\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackPath\": \"/music/Postman/track.mp3\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3796,7 +3876,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackTitle\": \"Postman track\",\n  \"userId\": \"{{$guid}}\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timeStamp\": \"{{$isoTimestamp}}\"\n}",
+              "raw": "{\n  \"trackId\": \"{{$guid}}\",\n  \"trackPath\": \"/music/Postman/track.mp3\",\n  \"startMs\": 0,\n  \"endMs\": 1000,\n  \"startAction\": \"START\",\n  \"stopAction\": \"END\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
