@@ -19,26 +19,26 @@ class PlaySessionMetricsTests {
         UUID userId = UUID.randomUUID();
         Date timeStamp = new Date();
 
-        PlaySessionMetrics metrics = new PlaySessionMetrics(trackId, "Titre", userId, 1000L, 5000L,
-                eMediaStartAction.START, eMediaStopAction.END, timeStamp);
+        PlaySessionMetrics metrics = new PlaySessionMetrics(trackId, "/path/ubuntu", 1000L, 5000L,
+                eMediaStartAction.START, eMediaStopAction.END, timeStamp,userId);
 
         assertNotNull(metrics.getId());
         assertEquals(trackId, metrics.getTrackId());
-        assertEquals("Titre", metrics.getTrackTitle());
+        assertEquals("/path/ubuntu", metrics.getTrackPath());
         assertEquals(userId, metrics.getUserId());
         assertEquals(1000L, metrics.getStartMs());
         assertEquals(5000L, metrics.getEndMs());
         assertEquals(eMediaStartAction.START, metrics.getStartAction());
         assertEquals(eMediaStopAction.END, metrics.getStopAction());
-        assertEquals(timeStamp, metrics.getTimeStamp());
+        assertEquals(timeStamp, metrics.getTimestamp());
     }
 
     @Test
     void constructor_generatesDifferentIds() {
-        PlaySessionMetrics first = new PlaySessionMetrics(UUID.randomUUID(), "A", UUID.randomUUID(), 0L, 1L,
-                eMediaStartAction.SKIP, eMediaStopAction.SKIP, new Date());
-        PlaySessionMetrics second = new PlaySessionMetrics(UUID.randomUUID(), "B", UUID.randomUUID(), 0L, 1L,
-                eMediaStartAction.SKIP, eMediaStopAction.SKIP, new Date());
+        PlaySessionMetrics first = new PlaySessionMetrics(UUID.randomUUID(), "A",  0L, 1L,
+                eMediaStartAction.SKIP, eMediaStopAction.SKIP, new Date(), UUID.randomUUID());
+        PlaySessionMetrics second = new PlaySessionMetrics(UUID.randomUUID(), "B", 0L, 1L,
+                eMediaStartAction.SKIP, eMediaStopAction.SKIP, new Date(), UUID.randomUUID());
 
         assertNotEquals(first.getId(), second.getId());
     }
@@ -49,25 +49,24 @@ class PlaySessionMetricsTests {
 
         assertNull(metrics.getId());
         assertNull(metrics.getTrackId());
-        assertNull(metrics.getTimeStamp());
+        assertNull(metrics.getTimestamp());
     }
 
     @Test
     void dtoConstructor_copiesAllFields() {
         Date timeStamp = new Date();
-        PlaySessionMetricDto dto = new PlaySessionMetricDto(UUID.randomUUID(), "Titre", UUID.randomUUID(), 1000L, 5000L,
+        PlaySessionMetricDto dto = new PlaySessionMetricDto(UUID.randomUUID(), "/path/ubuntu", 1000L, 5000L,
                 eMediaStartAction.FOLLOW, eMediaStopAction.STOP, timeStamp);
 
-        PlaySessionMetrics metrics = new PlaySessionMetrics(dto);
+        PlaySessionMetrics metrics = new PlaySessionMetrics(dto,UUID.randomUUID());
 
         assertNotNull(metrics.getId());
         assertEquals(dto.trackId(), metrics.getTrackId());
-        assertEquals("Titre", metrics.getTrackTitle());
-        assertEquals(dto.userId(), metrics.getUserId());
+        assertEquals("/path/ubuntu", metrics.getTrackPath());
         assertEquals(1000L, metrics.getStartMs());
         assertEquals(5000L, metrics.getEndMs());
         assertEquals(eMediaStartAction.FOLLOW, metrics.getStartAction());
         assertEquals(eMediaStopAction.STOP, metrics.getStopAction());
-        assertEquals(timeStamp, metrics.getTimeStamp());
+        assertEquals(timeStamp, metrics.getTimestamp());
     }
 }
