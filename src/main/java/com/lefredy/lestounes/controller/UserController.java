@@ -1,8 +1,10 @@
 package com.lefredy.lestounes.controller;
 
+import com.lefredy.lestounes.dtos.user.UserConnectionDto;
 import com.lefredy.lestounes.dtos.user.UserDto;
 import com.lefredy.lestounes.dtos.user.UserResponseDto;
 import com.lefredy.lestounes.exceptions.DocumentNotFoundException;
+import com.lefredy.lestounes.schemas.User;
 import com.lefredy.lestounes.service.UserService;
 import com.lefredy.lestounes.utils.JwtUtil;
 import jakarta.validation.Valid;
@@ -40,14 +42,17 @@ public ResponseEntity<String> refreshLogin(@AuthenticationPrincipal String usern
 }
 
 
-@PostMapping("auth/public/sign-up")
-    public ResponseEntity<UserResponseDto> signUp(@Valid @RequestBody UserDto userDto){
-    return ResponseEntity.status(HttpStatus.CREATED).body(new UserResponseDto(userService.signUp(userDto)));
-}
-@PostMapping("auth/public/login")
-    public ResponseEntity<String> login(@Valid @RequestBody UserDto userDto){
-    return ResponseEntity.ok(userService.login(userDto));
- }
+    @PostMapping("auth/public/sign-up")
+    public ResponseEntity<UserConnectionDto> signUp(@Valid @RequestBody UserDto userDto){
+        User user = userService.signUp(userDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(new UserConnectionDto(user, jwtUtil.generateToken(user.getUsername())));
+    }
+
+    @PostMapping("auth/public/login")
+    public ResponseEntity<UserConnectionDto> login(@Valid @RequestBody UserDto userDto){
+        User user = userService.login(userDto);
+        return ResponseEntity.ok(new UserConnectionDto(user, jwtUtil.generateToken(user.getUsername())));
+    }
 
  @PatchMapping("auth/grant/{id}")
  public ResponseEntity<UserResponseDto> grantOne(@PathVariable UUID id) throws DocumentNotFoundException {

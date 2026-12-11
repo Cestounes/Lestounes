@@ -9,6 +9,7 @@ import com.lefredy.lestounes.utils.JwtUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentMatchers;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -90,7 +91,7 @@ public class UserControllerTests {
 
     @Test
     void login_returns200AndNewJwtToken() throws Exception {
-        when(userService.login(any())).thenReturn(anyString());
+        when(userService.login(any())).thenReturn(new User(ArgumentMatchers.anyString(), ArgumentMatchers.anyString()));
         mockMvc.perform(post("/api/v1/users/auth/public/login").contentType(MediaType.APPLICATION_JSON).content(
                         "{\n" +
                         "    \"password\": \"efgdfgdfgewfewfwragaefa\",\n" +

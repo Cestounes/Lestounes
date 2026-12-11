@@ -47,13 +47,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public String login(UserDto userDto) {
+    public User login(UserDto userDto) {
         User authentificatedUser = personRepository.findByUsername(userDto.getUsername())
                 .orElseThrow(AuthentificationUnSuccessfulException::new);
         if (!passwordEncoder.matches(userDto.getPassword(), authentificatedUser.getPassword())) {
             throw new AuthentificationUnSuccessfulException();
         }
-        return jwtUtil.generateToken(authentificatedUser.getUsername());
+        return authentificatedUser;
     }
 
     @Override

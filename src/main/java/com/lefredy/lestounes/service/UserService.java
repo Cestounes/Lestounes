@@ -15,7 +15,7 @@ public interface UserService {
     User getByUsername(String username) throws DocumentNotFoundException;
     User signUp(UserDto userDto);
 
-    String login (UserDto userDto);
+    User login (UserDto userDto);
 
     User updateUser(UUID id,UserUpdateDto userUpdateDto) throws DocumentNotFoundException;
 
