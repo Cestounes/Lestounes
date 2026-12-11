@@ -16,10 +16,17 @@ class GlobalRequestLoggingFilterTest {
     private GlobalRequestLoggingFilter globalRequestLoggingFilter;
 
     @Test
-    public void doFilter_doesNotThrow(){
-         MockHttpServletRequest request = new MockHttpServletRequest();
+    public void doFilter_doesNotThrow() {
+        MockHttpServletRequest request = new MockHttpServletRequest();
         MockHttpServletResponse response = new MockHttpServletResponse();
         MockFilterChain chain = new MockFilterChain();
-        assertDoesNotThrow(() -> globalRequestLoggingFilter.doFilter(request,response,chain));
+        assertDoesNotThrow(() -> globalRequestLoggingFilter.doFilter(request, response, chain));
+    }
+
+    @Test
+    void shouldLog_authRoutes_areNeverLogged() {
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/v1/users/auth/public/login");
+
+        assertFalse(globalRequestLoggingFilter.shouldLog(request));
     }
 }
