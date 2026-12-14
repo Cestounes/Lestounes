@@ -31,7 +31,7 @@ public class SecurityConfig {
                                                 .requestMatchers("/api/v*/admin/**",
                                                                 "/api/v*/library/playlist/admin/**",
                                                                 "/api/v*/users/auth/grant/**",
-                                                                "/api/v*/metrics/dashboard/admin/**")
+                                                                "/api/v*/metrics/dashboard/score/admin/**")
                                                 .hasAuthority("ADMIN")
                                                 .requestMatchers(HttpMethod.GET, "/api/v*/users", "/api/v*/users/{id}",
                                                                 "/api/v*/metrics/PlaySession",
