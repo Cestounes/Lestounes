@@ -7,10 +7,12 @@ import com.lefredy.lestounes.repository.ArtistScoresRepository;
 import com.lefredy.lestounes.repository.GenreScoresRepository;
 import com.lefredy.lestounes.repository.TrackScoresRepository;
 import com.lefredy.lestounes.service.UserScoreDashboardService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
+@Service
 public class UserScoreDashboardServiceImpl implements UserScoreDashboardService {
 
     private final TrackScoresRepository trackScoresRepository;
