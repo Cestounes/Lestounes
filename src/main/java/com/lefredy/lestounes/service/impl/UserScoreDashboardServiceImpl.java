@@ -1,56 +1,66 @@
 package com.lefredy.lestounes.service.impl;
 
-import com.lefredy.lestounes.schemas.ArtistScores;
-import com.lefredy.lestounes.schemas.GenreScores;
-import com.lefredy.lestounes.schemas.TrackScores;
+import com.lefredy.lestounes.dtos.scores.ArtistScoresDto;
+import com.lefredy.lestounes.dtos.scores.GenreScoresDto;
+import com.lefredy.lestounes.dtos.scores.TrackScoresDto;
+import com.lefredy.lestounes.repository.ArtistScoresRepository;
+import com.lefredy.lestounes.repository.GenreScoresRepository;
+import com.lefredy.lestounes.repository.TrackScoresRepository;
 import com.lefredy.lestounes.service.UserScoreDashboardService;
 
 import java.util.List;
 import java.util.UUID;
 
 public class UserScoreDashboardServiceImpl implements UserScoreDashboardService {
-    @Override
-    public List<TrackScores> getUserTrackScores() {
-        return List.of();
+
+    private final TrackScoresRepository trackScoresRepository;
+
+    private final GenreScoresRepository genreScoresRepository;
+
+    private final ArtistScoresRepository artistScoresRepository;
+
+    public UserScoreDashboardServiceImpl(TrackScoresRepository trackScoresRepository, GenreScoresRepository genreScoresRepository, ArtistScoresRepository artistScoresRepository) {
+        this.trackScoresRepository = trackScoresRepository;
+        this.genreScoresRepository = genreScoresRepository;
+        this.artistScoresRepository = artistScoresRepository;
     }
 
     @Override
-    public TrackScores getUserTrackScoresById(UUID id) {
-        return null;
+    public List<TrackScoresDto> getUserTrackScores() {
+        return trackScoresRepository.sumScoresByTrack();
     }
 
     @Override
-    public TrackScores getUserTrackScoresByUser(String username) {
-        return null;
+    public List<TrackScoresDto> getUserTrackScoresById(UUID userId) {
+        return trackScoresRepository.findByUserId(userId)
+                .stream()
+                .map(score -> new TrackScoresDto(score.getTrackId(), score.getScore()))
+                .toList();
     }
 
     @Override
-    public List<GenreScores> getUserGenreScores() {
-        return List.of();
+    public List<GenreScoresDto> getUserGenreScores() {
+        return genreScoresRepository.sumScoresByGenre();
     }
 
     @Override
-    public GenreScores getUserGenreScoresById(UUID id) {
-        return null;
+    public List<GenreScoresDto> getUserGenreScoresById(UUID userId) {
+        return genreScoresRepository.findByUserId(userId)
+                .stream()
+                .map(score -> new GenreScoresDto(score.getGenre(), score.getScore()))
+                .toList();
     }
 
     @Override
-    public GenreScores getUserGenreScoreByUsername(String username) {
-        return null;
+    public List<ArtistScoresDto> getUserArtistScores() {
+        return artistScoresRepository.sumScoresByArtist();
     }
 
     @Override
-    public List<ArtistScores> getUserArtistScores() {
-        return List.of();
-    }
-
-    @Override
-    public ArtistScores getUserArtistScoresById(UUID id) {
-        return null;
-    }
-
-    @Override
-    public ArtistScores getUserArtistScoresByUsername(String username) {
-        return null;
+    public List<ArtistScoresDto> getUserArtistScoresById(UUID userId) {
+        return artistScoresRepository.findByUserId(userId)
+                .stream()
+                .map(score -> new ArtistScoresDto(score.getArtist(), score.getScore()))
+                .toList();
     }
 }

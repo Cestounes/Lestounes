@@ -1,29 +1,24 @@
 package com.lefredy.lestounes.service;
 
-import com.lefredy.lestounes.schemas.ArtistScores;
-import com.lefredy.lestounes.schemas.GenreScores;
-import com.lefredy.lestounes.schemas.TrackScores;
+import com.lefredy.lestounes.dtos.scores.ArtistScoresDto;
+import com.lefredy.lestounes.dtos.scores.GenreScoresDto;
+import com.lefredy.lestounes.dtos.scores.TrackScoresDto;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface UserScoreDashboardService {
 
-    List<TrackScores> getUserTrackScores();
+    List<TrackScoresDto> getUserTrackScores();
 
-    TrackScores getUserTrackScoresById(UUID id);
+    List<TrackScoresDto> getUserTrackScoresById(UUID userId);
 
-    TrackScores getUserTrackScoresByUser(String username);
+    List<GenreScoresDto> getUserGenreScores();
 
-    List<GenreScores> getUserGenreScores();
+    List<GenreScoresDto> getUserGenreScoresById(UUID userId);
 
-    GenreScores getUserGenreScoresById(UUID id);
+    List<ArtistScoresDto> getUserArtistScores();
 
-    GenreScores getUserGenreScoreByUsername(String username);
+    List<ArtistScoresDto> getUserArtistScoresById(UUID userId);
 
-    List<ArtistScores> getUserArtistScores();
-
-    ArtistScores getUserArtistScoresById(UUID id);
-
-    ArtistScores getUserArtistScoresByUsername(String username);
 }
