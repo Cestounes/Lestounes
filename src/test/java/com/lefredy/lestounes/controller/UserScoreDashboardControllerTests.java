@@ -33,7 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Import(WebConfiguration.class)
 public class UserScoreDashboardControllerTests {
 
-    private static final String URL = "/api/v1/metrics/dashboard";
+    private static final String URL = "/api/v1/metrics/dashboard/score";
     private static final String AUTH = "Bearer token";
 
     @Autowired
@@ -77,7 +77,7 @@ public class UserScoreDashboardControllerTests {
         mockMvc.perform(get(URL + "/by-track").header("Authorization", AUTH))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
-                .andExpect(jsonPath("$[0].track").value(track.toString()))
+                .andExpect(jsonPath("$[0].trackId").value(track.toString()))
                 .andExpect(jsonPath("$[0].score").value(7));
 
         verify(userScoreDashboardService).getUserTrackScores();
@@ -93,7 +93,7 @@ public class UserScoreDashboardControllerTests {
         mockMvc.perform(get(URL + "/by-track/me").header("Authorization", AUTH))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
-                .andExpect(jsonPath("$[0].track").value(track.toString()))
+                .andExpect(jsonPath("$[0].trackId").value(track.toString()))
                 .andExpect(jsonPath("$[0].score").value(5));
 
         verify(userScoreDashboardService).getUserTrackScoresById(glad.getId());
@@ -109,7 +109,7 @@ public class UserScoreDashboardControllerTests {
 
         mockMvc.perform(get(URL + "/admin/by-track/" + userId).header("Authorization", AUTH))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].track").value(track.toString()))
+                .andExpect(jsonPath("$[0].trackId").value(track.toString()))
                 .andExpect(jsonPath("$[0].score").value(-1));
 
         verify(userScoreDashboardService).getUserTrackScoresById(userId);
