@@ -14,13 +14,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.test.util.ReflectionTestUtils;
-
 import java.nio.file.Path;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
@@ -93,10 +91,10 @@ public class TracksServiceImplTests {
         tracksFilterDto.setPage(1);
         tracksFilterDto.setPageNbLimit(5);
 
+
         when(mongoTemplate.find(any(Query.class), eq(Tracks.class))).thenReturn(List.of(new Tracks()));
 
         List<Tracks> result = tracksServiceImpl.getTracksFiltered(tracksFilterDto);
-
         assertEquals(1, result.size());
         verify(mongoTemplate).find(any(Query.class), eq(Tracks.class));
     }
