@@ -1,0 +1,1060 @@
+{
+  "info": {
+    "_postman_id": "103fbfc0-be64-4e09-8dda-2642a636cb81",
+    "name": "Lestounes - Scores dashboard v3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43671792",
+    "_collection_link": "https://go.postman.co/collection/43671792-103fbfc0-be64-4e09-8dda-2642a636cb81?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Scénarios - Scores dashboard",
+      "item": [
+        {
+          "name": "login adam",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login renvoie 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"bearerToken\", pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"adam\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/auth/public/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "auth",
+                "public",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Track Scores (tous les utilisateurs)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "pm.test(\"Renvoie une liste\", () => pm.expect(scores).to.be.an(\"array\"));",
+                  "",
+                  "pm.test(\"Chaque élément a un trackId et un score\", () => {",
+                  "    scores.forEach(s => {",
+                  "        pm.expect(s).to.have.all.keys(\"trackId\", \"score\");",
+                  "        pm.expect(s.trackId).to.match(/^[0-9a-f-]{36}$/);",
+                  "        pm.expect(s.score).to.be.a(\"number\");",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Triée du plus grand au plus petit score\", () => {",
+                  "    for (let i = 1; i < scores.length; i++) {",
+                  "        pm.expect(scores[i - 1].score).to.be.at.least(scores[i].score);",
+                  "    }",
+                  "});",
+                  "",
+                  "// Valeurs attendues avec scores-test-data.js",
+                  "const expected = {",
+                  "    \"11111111-1111-4111-8111-111111111111\": 5,",
+                  "    \"22222222-2222-4222-8222-222222222222\": 3,",
+                  "    \"33333333-3333-4333-8333-333333333333\": 1",
+                  "};",
+                  "pm.test(\"Les sommes des données de test sont correctes\", () => {",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.trackId === name);",
+                  "        pm.expect(found, \"track \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-track",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-track"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Track Scores sans authentification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Accès refusé (401 ou 403)\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-track",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-track"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Genre Scores (tous les utilisateurs)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "pm.test(\"Renvoie une liste\", () => pm.expect(scores).to.be.an(\"array\"));",
+                  "",
+                  "pm.test(\"Chaque élément a un genre et un score\", () => {",
+                  "    scores.forEach(s => {",
+                  "        pm.expect(s).to.have.all.keys(\"genre\", \"score\");",
+                  "        pm.expect(s.genre).to.be.a(\"string\");",
+                  "        pm.expect(s.score).to.be.a(\"number\");",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Triée du plus grand au plus petit score\", () => {",
+                  "    for (let i = 1; i < scores.length; i++) {",
+                  "        pm.expect(scores[i - 1].score).to.be.at.least(scores[i].score);",
+                  "    }",
+                  "});",
+                  "",
+                  "// Valeurs attendues avec scores-test-data.js",
+                  "const expected = {",
+                  "    \"JAZZ\": 5,",
+                  "    \"ROCK\": 3,",
+                  "    \"POP\": 1",
+                  "};",
+                  "pm.test(\"Les sommes des données de test sont correctes\", () => {",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.genre === name);",
+                  "        pm.expect(found, \"genre \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-genre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-genre"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Genre Scores sans authentification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Accès refusé (401 ou 403)\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-genre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-genre"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Artist Scores (tous les utilisateurs)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "pm.test(\"Renvoie une liste\", () => pm.expect(scores).to.be.an(\"array\"));",
+                  "",
+                  "pm.test(\"Chaque élément a un artist et un score\", () => {",
+                  "    scores.forEach(s => {",
+                  "        pm.expect(s).to.have.all.keys(\"artist\", \"score\");",
+                  "        pm.expect(s.artist).to.be.a(\"string\");",
+                  "        pm.expect(s.score).to.be.a(\"number\");",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Triée du plus grand au plus petit score\", () => {",
+                  "    for (let i = 1; i < scores.length; i++) {",
+                  "        pm.expect(scores[i - 1].score).to.be.at.least(scores[i].score);",
+                  "    }",
+                  "});",
+                  "",
+                  "// Valeurs attendues avec scores-test-data.js",
+                  "const expected = {",
+                  "    \"Glad\": 7,",
+                  "    \"Cedric-chan\": 2,",
+                  "    \"Roach\": -1",
+                  "};",
+                  "pm.test(\"Les sommes des données de test sont correctes\", () => {",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.artist === name);",
+                  "        pm.expect(found, \"artist \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-artist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-artist"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Artist Scores sans authentification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Accès refusé (401 ou 403)\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-artist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-artist"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Scénarios - Scores de l'utilisateur connecté (me)",
+      "item": [
+        {
+          "name": "login adam",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login renvoie 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"bearerToken\", pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"adam\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/auth/public/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "auth",
+                "public",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get My Track Scores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "pm.test(\"Renvoie une liste\", () => pm.expect(scores).to.be.an(\"array\"));",
+                  "",
+                  "pm.test(\"Chaque élément a un trackId et un score\", () => {",
+                  "    scores.forEach(s => {",
+                  "        pm.expect(s).to.have.all.keys(\"trackId\", \"score\");",
+                  "        pm.expect(s.score).to.be.a(\"number\");",
+                  "    });",
+                  "});",
+                  "",
+                  "// Scores of adam inserted by adam-scores-test-data.js",
+                  "// + multi-user-scores-test-data.js",
+                  "const expected = {",
+                  "    \"44444444-4444-4444-8444-444444444444\": 6,",
+                  "    \"55555555-5555-4555-8555-555555555555\": -3,",
+                  "    \"66666666-6666-4666-8666-666666666666\": 2,",
+                  "    \"77777777-7777-4777-8777-777777777777\": -1",
+                  "};",
+                  "",
+                  "pm.test(\"Contient exactement les scores d'adam\", () => {",
+                  "    pm.expect(scores.length, \"nombre d'éléments\").to.eql(Object.keys(expected).length);",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.trackId === name);",
+                  "        pm.expect(found, \"trackId \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Ne contient pas les scores des autres utilisateurs\", () => {",
+                  "    [\"11111111-1111-4111-8111-111111111111\", \"22222222-2222-4222-8222-222222222222\", \"33333333-3333-4333-8333-333333333333\"].forEach(name => {",
+                  "        pm.expect(scores.find(s => s.trackId === name), \"trackId \" + name).to.be.undefined;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-track/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-track",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get My Genre Scores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "pm.test(\"Renvoie une liste\", () => pm.expect(scores).to.be.an(\"array\"));",
+                  "",
+                  "pm.test(\"Chaque élément a un genre et un score\", () => {",
+                  "    scores.forEach(s => {",
+                  "        pm.expect(s).to.have.all.keys(\"genre\", \"score\");",
+                  "        pm.expect(s.score).to.be.a(\"number\");",
+                  "    });",
+                  "});",
+                  "",
+                  "// Scores of adam inserted by adam-scores-test-data.js",
+                  "// + multi-user-scores-test-data.js",
+                  "const expected = {",
+                  "    \"BLUES\": 4,",
+                  "    \"METAL\": -1,",
+                  "    \"FUNK\": 3,",
+                  "    \"SOUL\": 1",
+                  "};",
+                  "",
+                  "pm.test(\"Contient exactement les scores d'adam\", () => {",
+                  "    pm.expect(scores.length, \"nombre d'éléments\").to.eql(Object.keys(expected).length);",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.genre === name);",
+                  "        pm.expect(found, \"genre \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Ne contient pas les scores des autres utilisateurs\", () => {",
+                  "    [\"JAZZ\", \"ROCK\", \"POP\"].forEach(name => {",
+                  "        pm.expect(scores.find(s => s.genre === name), \"genre \" + name).to.be.undefined;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-genre/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-genre",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get My Artist Scores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "pm.test(\"Renvoie une liste\", () => pm.expect(scores).to.be.an(\"array\"));",
+                  "",
+                  "pm.test(\"Chaque élément a un artist et un score\", () => {",
+                  "    scores.forEach(s => {",
+                  "        pm.expect(s).to.have.all.keys(\"artist\", \"score\");",
+                  "        pm.expect(s.score).to.be.a(\"number\");",
+                  "    });",
+                  "});",
+                  "",
+                  "// Scores of adam inserted by adam-scores-test-data.js",
+                  "// + multi-user-scores-test-data.js",
+                  "const expected = {",
+                  "    \"Po\": 9,",
+                  "    \"Cedric\": 2,",
+                  "    \"Lefredy\": 5,",
+                  "    \"Cestounes\": -2",
+                  "};",
+                  "",
+                  "pm.test(\"Contient exactement les scores d'adam\", () => {",
+                  "    pm.expect(scores.length, \"nombre d'éléments\").to.eql(Object.keys(expected).length);",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.artist === name);",
+                  "        pm.expect(found, \"artist \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Ne contient pas les scores des autres utilisateurs\", () => {",
+                  "    [\"Glad\", \"Cedric-chan\", \"Roach\"].forEach(name => {",
+                  "        pm.expect(scores.find(s => s.artist === name), \"artist \" + name).to.be.undefined;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-artist/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-artist",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get My Track Scores sans authentification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Accès refusé (401 ou 403)\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-track/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-track",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get My Genre Scores sans authentification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Accès refusé (401 ou 403)\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-genre/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-genre",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get My Artist Scores sans authentification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Accès refusé (401 ou 403)\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-artist/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-artist",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Scénarios - Sommes avec plusieurs utilisateurs",
+      "item": [
+        {
+          "name": "login adam",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login renvoie 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"bearerToken\", pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"adam\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/auth/public/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "auth",
+                "public",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Track Scores - somme adam + 2 utilisateurs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "// Sum of adam + user C + user D (multi-user-scores-test-data.js)",
+                  "const expected = {",
+                  "    \"66666666-6666-4666-8666-666666666666\": 7,",
+                  "    \"77777777-7777-4777-8777-777777777777\": -3",
+                  "};",
+                  "",
+                  "// adam's own part of each sum",
+                  "const adamShare = {",
+                  "    \"66666666-6666-4666-8666-666666666666\": 2,",
+                  "    \"77777777-7777-4777-8777-777777777777\": -1",
+                  "};",
+                  "",
+                  "pm.test(\"Chaque trackId n'apparaît qu'une fois (groupé)\", () => {",
+                  "    Object.keys(expected).forEach(name => {",
+                  "        const count = scores.filter(s => s.trackId === name).length;",
+                  "        pm.expect(count, \"trackId \" + name).to.eql(1);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"La somme additionne les scores des 3 utilisateurs\", () => {",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.trackId === name);",
+                  "        pm.expect(found, \"trackId \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"La somme n'est pas seulement le score d'adam\", () => {",
+                  "    Object.entries(adamShare).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.trackId === name);",
+                  "        pm.expect(found.score, \"trackId \" + name).to.not.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Triée du plus grand au plus petit score\", () => {",
+                  "    for (let i = 1; i < scores.length; i++) {",
+                  "        pm.expect(scores[i - 1].score).to.be.at.least(scores[i].score);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-track",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-track"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Genre Scores - somme adam + 2 utilisateurs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "// Sum of adam + user C + user D (multi-user-scores-test-data.js)",
+                  "const expected = {",
+                  "    \"FUNK\": 7,",
+                  "    \"SOUL\": -2",
+                  "};",
+                  "",
+                  "// adam's own part of each sum",
+                  "const adamShare = {",
+                  "    \"FUNK\": 3,",
+                  "    \"SOUL\": 1",
+                  "};",
+                  "",
+                  "pm.test(\"Chaque genre n'apparaît qu'une fois (groupé)\", () => {",
+                  "    Object.keys(expected).forEach(name => {",
+                  "        const count = scores.filter(s => s.genre === name).length;",
+                  "        pm.expect(count, \"genre \" + name).to.eql(1);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"La somme additionne les scores des 3 utilisateurs\", () => {",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.genre === name);",
+                  "        pm.expect(found, \"genre \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"La somme n'est pas seulement le score d'adam\", () => {",
+                  "    Object.entries(adamShare).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.genre === name);",
+                  "        pm.expect(found.score, \"genre \" + name).to.not.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Triée du plus grand au plus petit score\", () => {",
+                  "    for (let i = 1; i < scores.length; i++) {",
+                  "        pm.expect(scores[i - 1].score).to.be.at.least(scores[i].score);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-genre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-genre"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get Artist Scores - somme adam + 2 utilisateurs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Renvoie 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const scores = pm.response.json();",
+                  "",
+                  "// Sum of adam + user C + user D (multi-user-scores-test-data.js)",
+                  "const expected = {",
+                  "    \"Lefredy\": 15,",
+                  "    \"Cestounes\": -1",
+                  "};",
+                  "",
+                  "// adam's own part of each sum",
+                  "const adamShare = {",
+                  "    \"Lefredy\": 5,",
+                  "    \"Cestounes\": -2",
+                  "};",
+                  "",
+                  "pm.test(\"Chaque artist n'apparaît qu'une fois (groupé)\", () => {",
+                  "    Object.keys(expected).forEach(name => {",
+                  "        const count = scores.filter(s => s.artist === name).length;",
+                  "        pm.expect(count, \"artist \" + name).to.eql(1);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"La somme additionne les scores des 3 utilisateurs\", () => {",
+                  "    Object.entries(expected).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.artist === name);",
+                  "        pm.expect(found, \"artist \" + name).to.not.be.undefined;",
+                  "        pm.expect(found.score).to.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"La somme n'est pas seulement le score d'adam\", () => {",
+                  "    Object.entries(adamShare).forEach(([name, score]) => {",
+                  "        const found = scores.find(s => s.artist === name);",
+                  "        pm.expect(found.score, \"artist \" + name).to.not.eql(score);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Triée du plus grand au plus petit score\", () => {",
+                  "    for (let i = 1; i < scores.length; i++) {",
+                  "        pm.expect(scores[i - 1].score).to.be.at.least(scores[i].score);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/metrics/dashboard/score/by-artist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "metrics",
+                "dashboard",
+                "score",
+                "by-artist"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9080"
+    },
+    {
+      "key": "bearerToken",
+      "value": ""
+    }
+  ]
+}

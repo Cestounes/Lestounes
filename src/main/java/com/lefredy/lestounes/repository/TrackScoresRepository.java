@@ -12,7 +12,7 @@ public interface TrackScoresRepository extends MongoRepository<TrackScores, UUID
     // Sum of the scores of all users, grouped by track
     @Aggregation(pipeline = {
             "{ $group: { _id: '$trackId', score: { $sum: '$score' } } }",
-            "{ $project: { _id: 0, track: '$_id', score: 1 } }",
+            "{ $project: { _id: 0, trackId: '$_id', score: 1 } }",
             "{ $sort: { score: -1 } }"
     })
     List<TrackScoresDto> sumScoresByTrack();
